@@ -37,7 +37,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 [hidden]{display:none!important}
-body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:calc(150px + env(safe-area-inset-bottom));overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 h1,h2,h3.cat{font-family:Rakkas,serif;font-weight:400}
 button,.btn{font:700 .94rem 'IBM Plex Sans Arabic',sans-serif;border:1px solid var(--orange);border-radius:50px;padding:10px 20px;background:var(--orange);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .18s,background .18s,box-shadow .18s;min-height:42px}
@@ -69,6 +69,9 @@ nav .links a{font-weight:700;font-size:.9rem;color:var(--ink);padding:6px 8px}
 #curMenu{min-width:135px}
 #langMenu button,#curMenu button{width:100%;justify-content:flex-start;border:0;background:transparent;color:var(--ink);padding:8px 11px;border-radius:10px;font-size:.88rem;min-height:36px}
 #langMenu button:hover,#langMenu button.on,#curMenu button:hover,#curMenu button.on{background:#fff3e2;color:#c96a17}
+.rate-note{font-size:.68rem;padding:5px 8px;text-align:center;border-top:1px solid var(--line);margin-top:4px;font-weight:700;line-height:1.3}
+.rate-note.live{color:#1e7d3a}
+.rate-note.offline{color:#a12626}
 
 header{position:relative;overflow:hidden;min-height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:96px 16px 72px;background:linear-gradient(rgba(6,34,47,.72),rgba(6,34,47,.9)),url(https://yallamenu.shop/uploads/restorants/3c6aeb2b-ef5c-48d9-813b-182663755421_large.jpg) center/cover;color:#fff}
 .hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;max-width:720px}
@@ -158,8 +161,6 @@ h3.cat{font-size:1.45rem;color:#c96a17;margin:20px 0 10px;scroll-margin-top:150p
 @media(min-width:700px){h3.cat{font-size:1.8rem;padding:8px 18px}}
 h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 
-#cartbar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:10px;z-index:60;max-width:500px;margin:auto;display:flex;justify-content:space-between;align-items:center;background:var(--orange);border-color:var(--orange);color:#fff;padding:11px 18px;box-shadow:0 8px 26px rgba(0,0,0,.32);border-radius:50px;font-weight:700;font-size:.92rem}
-#cartbar:hover{background:var(--orange-dark);transform:none}
 #panel{position:fixed;bottom:0;left:0;right:0;z-index:80;max-width:540px;margin:0 auto;max-height:88vh;overflow:auto;background:#fff;color:var(--ink);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -10px 50px rgba(0,0,0,.35)}
 .line{display:flex;justify-content:space-between;align-items:center;max-width:500px;margin:auto;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .line button{padding:2px 10px;margin:0 2px;font-size:.85rem;min-height:30px}
@@ -192,11 +193,75 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 .put-btn{width:100%;margin-top:14px;background:linear-gradient(135deg,#e58a2b,#b85f12);border:0;padding:13px 18px;font-size:.96rem;box-shadow:0 6px 18px rgba(217,120,31,.35)}
 .put-btn span{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:50px;font-size:.84rem}
 
-.fab{position:fixed;inset-inline-start:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;display:grid;gap:8px}
-.fab a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .18s}
-.fab a:active{transform:scale(.94)}
-.fab a+a{background:#2563eb}
-.fab svg{width:22px;height:22px;fill:currentColor}
+/* ===== NEW: Bottom Dock + Quick Action Bar ===== */
+#dock{
+  position:fixed;
+  inset-inline:10px;
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:65;
+  max-width:520px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  pointer-events:none;
+}
+#dock>*{pointer-events:auto}
+#cartbar{
+  width:100%;
+  margin:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--orange);
+  color:#fff;
+  padding:11px 18px;
+  border-radius:50px;
+  border:1px solid var(--orange);
+  font-weight:700;
+  font-size:.92rem;
+  box-shadow:0 8px 26px rgba(0,0,0,.32);
+  cursor:pointer;
+  transition:transform .2s,opacity .2s;
+}
+#cartbar:hover{background:var(--orange-dark);transform:none}
+#quickbar{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:6px;
+  box-shadow:0 8px 28px rgba(0,0,0,.15);
+}
+.qa-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:6px 3px;
+  border-radius:14px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font:700 .68rem 'IBM Plex Sans Arabic',sans-serif;
+  cursor:pointer;
+  transition:background .18s,transform .15s;
+  min-height:54px;
+  text-align:center;
+  line-height:1.15;
+}
+.qa-btn svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
+.qa-btn span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qa-btn:hover{background:#fff3e2;transform:translateY(-1px)}
+.qa-btn:active{transform:scale(.95)}
+.qa-wa{color:#1a8a3e}
+.qa-call{color:#c96a17}
+.qa-map{color:#2563eb}
+.qa-book{color:#8a5522}
 
 #wave{position:fixed;inset:0;z-index:90;background:linear-gradient(#f29a3d,#c96a17);color:#fff;display:grid;place-items:center;font:2.6rem Rakkas;pointer-events:none;animation:wave 1.2s forwards}
 @keyframes wave{0%{transform:translateY(100%)}35%,60%{transform:none}100%{transform:translateY(-105%);visibility:hidden;border-radius:0 0 50% 50%}}
@@ -205,17 +270,16 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 
 #success{position:fixed;inset:0;z-index:300;background:rgba(6,34,47,.93);display:grid;place-items:center;padding:20px;animation:fadein .3s}
 @keyframes fadein{from{opacity:0}}
-.success-inner{text-align:center;color:#fff;max-width:400px}
+.success-inner{text-align:center;color:#fff;max-width:440px}
 .check{width:92px;height:92px;border-radius:50%;background:#1e7d3a;color:#fff;font-size:52px;display:grid;place-items:center;margin:0 auto 18px;animation:pop .45s;box-shadow:0 0 0 9px rgba(30,125,58,.2)}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 #success h2{color:var(--gold);font-size:1.8rem;margin-bottom:6px}
-#success p{color:#fff;font-size:.98rem}
+#success p{color:#fff;font-size:.98rem;line-height:1.6}
 .confetti{position:fixed;top:-20px;width:9px;height:13px;z-index:301;pointer-events:none;animation:confettiFall 2s linear forwards}
 @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:.35}}
 
 #weather{margin:8px auto;font-weight:700;font-size:.85rem;color:#c96a17;background:#fff3e2;padding:5px 14px;border-radius:50px;display:inline-block}
 
-/* ===== NEW ===== */
 #offers{display:grid;gap:10px;max-width:960px;margin:12px auto 0}
 @media(min-width:700px){#offers{grid-template-columns:repeat(3,1fr)}}
 .offer{background:linear-gradient(135deg,#fff7ed,#ffe8c8);border:1px solid #f0cfa2;border-radius:16px;padding:14px 12px;text-align:center}
@@ -253,7 +317,7 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 
 #wSuggest{display:inline-block;margin:6px auto;padding:6px 14px;background:#fff3e2;border-radius:50px;font-size:.84rem;font-weight:700;color:#c96a17}
 
-#proof{position:fixed;bottom:calc(146px + env(safe-area-inset-bottom));inset-inline-end:10px;z-index:45;background:#fff;border:1px solid #f2e6d8;border-radius:14px;padding:8px 13px;box-shadow:0 4px 16px rgba(0,0,0,.12);font-size:.78rem;max-width:230px;opacity:0;transform:translateX(20px);transition:opacity .4s,transform .4s;pointer-events:none;font-weight:600}
+#proof{position:fixed;bottom:calc(190px + env(safe-area-inset-bottom));inset-inline-end:10px;z-index:45;background:#fff;border:1px solid #f2e6d8;border-radius:14px;padding:8px 13px;box-shadow:0 4px 16px rgba(0,0,0,.12);font-size:.78rem;max-width:230px;opacity:0;transform:translateX(20px);transition:opacity .4s,transform .4s;pointer-events:none;font-weight:600}
 #proof.show{opacity:1;transform:none}
 #proof b{color:#c96a17}
 
@@ -377,9 +441,9 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
     </div>
 
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-      <div class="info" dir="ltr">“Everything was delicious. The owner was super friendly!”<small>Gabriela Xavier Ortiz · Google Maps</small></div>
-      <div class="info" dir="ltr">“The food is greattt with very reasonable prices.”<small>Miri Lvn · Google Maps</small></div>
-      <div class="info" dir="ltr">“A bit hidden but worth it. Excellent food and service.”<small>Thư Trần · Google Maps</small></div>
+      <div class="info" dir="ltr">"Everything was delicious. The owner was super friendly!"<small>Gabriela Xavier Ortiz · Google Maps</small></div>
+      <div class="info" dir="ltr">"The food is greattt with very reasonable prices."<small>Miri Lvn · Google Maps</small></div>
+      <div class="info" dir="ltr">"A bit hidden but worth it. Excellent food and service."<small>Thư Trần · Google Maps</small></div>
     </div>
   </section>
 
@@ -401,8 +465,8 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
     <iframe title="map" loading="lazy" src="https://maps.google.com/maps?q=6R8Q%2BQ6%20Hurghada&output=embed"></iframe>
     <div class="acts">
       <button id="bookBtn" type="button" data-t="📅 احجز ترابيزة|📅 Book a table"></button>
-      <a class="btn ghost" href="tel:+201009798362" data-t="اتصل بنا|Call us"></a>
-      <a class="btn ghost" href="https://wa.me/201224354573" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" id="callBtn" href="#" data-t="اتصل بنا|Call us"></a>
+      <a class="btn ghost" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn ghost" href="https://fb.com/AbuGlmboFish" target="_blank" rel="noopener">Facebook</a>
     </div>
   </section>
@@ -416,8 +480,6 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
   </div>
   <div id="list"></div>
 </section>
-
-<button id="cartbar" hidden></button>
 
 <div id="panel" hidden>
   <h2 data-t="الدفع وتأكيد الطلب|Checkout"></h2>
@@ -442,7 +504,8 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
   <p style="margin-top:8px;font-size:.85rem" data-t="الدفع كاش عند الاستلام|Payment: cash on receipt"></p>
   <div class="acts">
     <button id="send" data-t="أكد الطلب على واتساب|Confirm on WhatsApp"></button>
-    <button class="ghost" id="shut">✕</button>
+    <button class="ghost" id="clearCart" type="button" data-t="فضّي السلة|Clear cart"></button>
+    <button class="ghost" id="shut" type="button">✕</button>
   </div>
 </div>
 
@@ -468,13 +531,26 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
   </div>
 </div>
 
-<div class="fab">
-  <a href="https://wa.me/201224354573" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.33-2 1.38-.55.05-1.05.25-3.6-.75-3.05-1.2-4.98-4.3-5.13-4.5-.15-.2-1.22-1.63-1.22-3.11 0-1.48.78-2.21 1.05-2.51.28-.3.6-.38.8-.38.2 0 .4.002.58.01.18.008.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
-  </a>
-  <a href="tel:+201009798362" aria-label="Call">
-    <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
-  </a>
+<div id="dock">
+  <button id="cartbar" hidden></button>
+  <div id="quickbar">
+    <a class="qa-btn qa-wa" id="qaWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.25.7-1.45 1.33-2 1.38-.55.05-1.05.25-3.6-.75-3.05-1.2-4.98-4.3-5.13-4.5-.15-.2-1.22-1.63-1.22-3.11 0-1.48.78-2.21 1.05-2.51.28-.3.6-.38.8-.38.2 0 .4.002.58.01.18.008.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="qa-btn qa-call" id="qaCall" href="#" aria-label="Call">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+      <span data-t="اتصل|Call"></span>
+    </a>
+    <a class="qa-btn qa-map" id="qaMap" href="#" target="_blank" rel="noopener" aria-label="Directions">
+      <svg viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5L14 14.5z"/></svg>
+      <span data-t="الاتجاهات|Directions"></span>
+    </a>
+    <button class="qa-btn qa-book" type="button" id="quickBook" aria-label="Book">
+      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+      <span data-t="احجز|Book"></span>
+    </button>
+  </div>
 </div>
 
 <div id="proof"></div>
@@ -482,8 +558,8 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 <div id="success" hidden>
   <div class="success-inner">
     <div class="check">✓</div>
-    <h2 id="successTitle">Thank you!</h2>
-    <p id="successText">Your order was sent to WhatsApp</p>
+    <h2 id="successTitle">Your message is ready</h2>
+    <p id="successText">Open WhatsApp and press Send to confirm. Your cart is saved until you clear it.</p>
     <div class="acts" style="margin-top:16px">
       <a class="btn" id="gReviewBtn" target="_blank" rel="noopener" style="background:#fff;color:#c96a17;border-color:#fff">⭐ <span data-t="قيّمنا على جوجل|Rate us on Google"></span></a>
       <button type="button" id="successClose" class="ghost" style="color:#fff;border-color:rgba(255,255,255,.5)">✕</button>
@@ -492,6 +568,34 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 </div>
 
 <script>
+/* =====================================================================
+   CONFIG — عدّل رقم التليفون والعنوان من هنا فقط
+   ===================================================================== */
+const CONFIG = {
+  nameAr: "أبو جلمبو",
+  nameEn: "Abo Jalambo",
+  phone: "+201009798362",              // رقم التليفون (يُستخدم في tel:)
+  whatsapp: "201224354573",            // رقم الواتساب بدون +
+  address: "Sheraton Road, Hurghada, Egypt",
+  mapsPlace: "6R8Q+Q6 Hurghada",       // نفس اللي في الـ iframe
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=6R8Q%2BQ6%20Hurghada",
+  mapsDirections: "https://www.google.com/maps/dir/?api=1&destination=6R8Q%2BQ6%20Hurghada",
+  facebook: "https://fb.com/AbuGlmboFish",
+  timezone: "Africa/Cairo",
+  // جدول الساعات لكل يوم (0=الأحد ... 6=السبت)
+  // لو close <= open يعتبر overnight (بعد منتصف الليل)
+  hours: {
+    0: ["10:00", "01:00"],
+    1: ["10:00", "01:00"],
+    2: ["10:00", "01:00"],
+    3: ["10:00", "01:00"],
+    4: ["10:00", "01:00"],
+    5: ["10:00", "01:00"],
+    6: ["10:00", "01:00"]
+  }
+};
+
+/* ===== MENU DATA ===== */
 const M = [
 ["🍲 الشوربة|Soups",`شوربة سبيشيال|Special soup|250|24e704f0-5ed4-4205-9b06-5763a635b136
 شوربة كريمي|Creamy soup|170|c9a22a98-155c-49b5-9cc9-d9d1ad4a820a
@@ -573,6 +677,7 @@ const detectLang = () => {
 };
 let L = detectLang();
 
+/* ===== TRANSLATIONS ===== */
 const U = {};
 `Build your feast|Соберите свой пир|Stellen Sie Ihr Festmahl zusammen|Composez votre festin|Componi il tuo banchetto|Zbuduj swoją ucztę|Sestavte si hostinu|Stel uw feestmaal samen|Створіть своє свято
 Not sure what to order? Tell us how many and what you love|Не знаете, что выбрать? Сколько вас и что вы любите?|Unsicher? Wie viele seid ihr und was mögt ihr?|Pas sûr ? Dites-nous combien vous êtes et ce que vous aimez|Non sai cosa ordinare? Dicci quanti siete e cosa amate|Nie wiesz, co zamówić? Powiedz ilu was jest i co lubicie|Nevíte co objednat? Řekněte kolik vás je a co máte rádi|Niet zeker? Zeg hoeveel jullie zijn en wat jullie lekker vinden|Не знаєте, що замовити? Скажіть скільки вас і що любите
@@ -650,7 +755,15 @@ Select Size / Option|Выберите размер / вариант|Größe / Op
 Quantity|Количество|Menge|Quantité|Quantità|Ilość|Množství|Aantal|Кількість
 Add to Cart|В корзину|In den Warenkorb|Ajouter au panier|Aggiungi al carrello|Dodaj do koszyka|Přidat do košíku|In winkelwagen|Додати в кошик
 Baladi bread|Балади (местный хлеб)|Baladi-Brot|Pain baladi|Pane baladi|Chleb baladi|Chléb baladi|Baladi-brood|Хліб баладі
-French bread|Французский хлеб|Französisches Brot|Pain français|Pane francese|Chleb francuski|Francouzský chléb|Frans brood|Французький хліб`.split("\n").forEach(r => {
+French bread|Французский хлеб|Französisches Brot|Pain français|Pane francese|Chleb francuski|Francouzský chléb|Frans brood|Французький хліб
+Call|Звонок|Anruf|Appel|Chiama|Zadzwoń|Zavolat|Bel|Дзвінок
+Book|Забронировать|Buchen|Réserver|Prenota|Rezerwuj|Rezervovat|Boeken|Забронювати
+Clear cart|Очистить корзину|Warenkorb leeren|Vider le panier|Svuota carrello|Wyczyść koszyk|Vymazat košík|Winkelwagen leegmaken|Очистити кошик
+Your message is ready|Ваше сообщение готово|Ihre Nachricht ist bereit|Votre message est prêt|Il tuo messaggio è pronto|Twoja wiadomość jest gotowa|Vaše zpráva je připravena|Uw bericht is klaar|Ваше повідомлення готове
+Open WhatsApp and press Send to confirm. Your cart is saved until you clear it.|Откройте WhatsApp и нажмите «Отправить» для подтверждения. Корзина сохранена, пока вы её не очистите.|Öffnen Sie WhatsApp und drücken Sie Senden zum Bestätigen. Ihr Warenkorb bleibt gespeichert, bis Sie ihn leeren.|Ouvrez WhatsApp et appuyez sur Envoyer pour confirmer. Votre panier est conservé jusqu'à ce que vous le vidiez.|Apri WhatsApp e premi Invia per confermare. Il carrello è salvato finché non lo svuoti.|Otwórz WhatsApp i naciśnij Wyślij, aby potwierdzić. Koszyk jest zapisany, dopóki go nie wyczyścisz.|Otevřete WhatsApp a klepněte na Odeslat pro potvrzení. Košík je uložen, dokud ho nevymažete.|Open WhatsApp en druk op Verzenden om te bevestigen. Uw winkelwagen blijft bewaard tot u deze leegmaakt.|Відкрийте WhatsApp і натисніть «Надіслати» для підтвердження. Кошик збережено, доки ви його не очистите.
+Live rates|Актуальные курсы|Aktuelle Kurse|Taux en direct|Tassi in tempo reale|Aktualne kursy|Aktuální kurzy|Actuele koersen|Актуальні курси
+Approximate rates (offline)|Приблизительные курсы (офлайн)|Ungefähre Kurse (offline)|Taux approximatifs (hors ligne)|Tassi approssimativi (offline)|Przybliżone kursy (offline)|Přibližné kurzy (offline)|Geschatte koersen (offline)|Приблизні курси (офлайн)
+Please add items to your cart first|Сначала добавьте блюда в корзину|Bitte fügen Sie zuerst Artikel hinzu|Ajoutez d'abord des articles|Aggiungi prima degli articoli|Najpierw dodaj pozycje|Nejprve přidejte položky|Voeg eerst items toe|Спочатку додайте страви`.split("\n").forEach(r => {
   const c = r.split("|");
   U[c[0]] = { ru:c[1], de:c[2], fr:c[3], it:c[4], pl:c[5], cs:c[6], nl:c[7], uk:c[8] };
 });
@@ -670,21 +783,197 @@ const t = s => { const [ar, en] = s.split("|"); return L === "ar" ? ar : (U[en] 
 const name = i => L === "ar" ? all[i].ar : (N[L] && N[L][i]) || all[i].en;
 const optName = o => L === "ar" ? o.ar : (U[o.en] && U[o.en][L]) || o.en;
 
-/* ===== CURRENCY ===== */
+/* =====================================================================
+   CURRENCY — LIVE RATES
+   ===================================================================== */
+const RATES_API = "https://open.er-api.com/v6/latest/EGP";
+const RATES_CACHE_KEY = "aj_rates_cache_v1";
+const RATES_CACHE_TTL = 12 * 60 * 60 * 1000; // 12 hours
+const FALLBACK_RATES = { EGP: 1, USD: 48.5, EUR: 52.5, RUB: 0.54, GBP: 61.5 };
+
 let CUR = "EGP";
 try { const c = localStorage.getItem("aj_cur"); if (c && ["EGP","USD","EUR","RUB","GBP"].includes(c)) CUR = c; } catch(e) {}
-const RATES = {EGP:1, USD:48.5, EUR:52.5, RUB:0.54, GBP:61.5};
+
+let RATES = { ...FALLBACK_RATES };
+let ratesLive = false;
+let ratesFetchedAt = null;
+let ratesLoadPromise = null;
+
 const CUR_SYM = {EGP:{ar:"ج",en:"EGP"}, USD:{ar:"$",en:"$"}, EUR:{ar:"€",en:"€"}, RUB:{ar:"₽",en:"₽"}, GBP:{ar:"£",en:"£"}};
+
 function fmt(p){
   if (!p) return "";
   if (CUR === "EGP") return p + (L === "ar" ? " ج" : " EGP");
-  const v = p / RATES[CUR];
+  const rate = RATES[CUR] || FALLBACK_RATES[CUR];
+  const v = p / rate;
   const sym = CUR_SYM[CUR][L === "ar" ? "ar" : "en"];
-  return (CUR === "RUB" ? Math.round(v).toLocaleString("en-US") : v.toFixed(2)) + " " + sym;
+  const num = CUR === "RUB" ? Math.round(v).toLocaleString("en-US") : v.toFixed(2);
+  return num + " " + sym;
 }
 const price = p => p ? fmt(p) : t("اسأل عن السعر|Ask for price");
 
-/* ===== NEW: state ===== */
+function loadRates(){
+  if (ratesLoadPromise) return ratesLoadPromise;
+  ratesLoadPromise = (async () => {
+    // 1) Try cache first
+    try {
+      const cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || "null");
+      if (cached && cached.rates && (Date.now() - cached.ts) < RATES_CACHE_TTL) {
+        RATES = { ...FALLBACK_RATES, ...cached.rates };
+        ratesLive = !!cached.live;
+        ratesFetchedAt = cached.ts;
+        updateRatesUI();
+        render(false);
+        return;
+      }
+    } catch(e) {}
+
+    // 2) Fetch live
+    try {
+      const res = await fetch(RATES_API, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (data.result !== "success" || !data.rates) throw new Error("bad response");
+
+      const newRates = { EGP: 1 };
+      let ok = true;
+      ["USD","EUR","RUB","GBP"].forEach(c => {
+        const r = +data.rates[c];
+        if (!isFinite(r) || r <= 0) { ok = false; return; }
+        // API gives 1 EGP = r CUR  =>  RATES[CUR] = EGP per 1 CUR = 1/r
+        newRates[c] = 1 / r;
+      });
+      if (!ok) throw new Error("invalid rates");
+
+      // Sanity check: 1 USD should be between 10 and 200 EGP
+      if (newRates.USD < 10 || newRates.USD > 200) throw new Error("suspicious rate");
+
+      RATES = newRates;
+      ratesLive = true;
+      ratesFetchedAt = Date.now();
+      try {
+        localStorage.setItem(RATES_CACHE_KEY, JSON.stringify({
+          rates: newRates, ts: ratesFetchedAt, live: true
+        }));
+      } catch(e) {}
+      updateRatesUI();
+      render(false);
+    } catch (err) {
+      // 3) Fallback — try stale cache
+      try {
+        const cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || "null");
+        if (cached && cached.rates) {
+          RATES = { ...FALLBACK_RATES, ...cached.rates };
+          ratesLive = false;
+          ratesFetchedAt = cached.ts;
+        } else {
+          RATES = { ...FALLBACK_RATES };
+          ratesLive = false;
+        }
+      } catch(e2) {
+        RATES = { ...FALLBACK_RATES };
+        ratesLive = false;
+      }
+      updateRatesUI();
+      render(false);
+    } finally {
+      ratesLoadPromise = null;
+    }
+  })();
+  return ratesLoadPromise;
+}
+
+function updateRatesUI(){
+  const menu = $("curMenu");
+  if (!menu) return;
+  let note = menu.querySelector(".rate-note");
+  if (!note) {
+    note = document.createElement("div");
+    note.className = "rate-note";
+    menu.appendChild(note);
+  }
+  if (ratesLive) {
+    note.className = "rate-note live";
+    note.textContent = "🟢 " + t("أسعار الصرف محدثة|Live rates");
+  } else {
+    note.className = "rate-note offline";
+    note.textContent = "⚠️ " + t("أسعار تقديرية (غير محدثة)|Approximate rates (offline)");
+  }
+}
+
+/* =====================================================================
+   OPENING HOURS — per day, overnight-safe, Africa/Cairo
+   ===================================================================== */
+function getCairoNow(){
+  const now = new Date();
+  const s = now.toLocaleString("en-US", { timeZone: CONFIG.timezone });
+  return new Date(s);
+}
+
+function buildIntervals(ref){
+  // Build opening intervals for [-1 .. +7] days around ref
+  const out = [];
+  for (let offset = -1; offset <= 7; offset++) {
+    const d = new Date(ref);
+    d.setDate(d.getDate() + offset);
+    d.setHours(0,0,0,0);
+    const day = d.getDay(); // 0=Sun
+    const h = CONFIG.hours[day];
+    if (!h) continue;
+    const [openStr, closeStr] = h;
+    const oh = parseInt(openStr.slice(0,2), 10), om = parseInt(openStr.slice(3,5), 10);
+    const ch = parseInt(closeStr.slice(0,2), 10), cm = parseInt(closeStr.slice(3,5), 10);
+    const start = new Date(d);
+    start.setHours(oh, om, 0, 0);
+    const end = new Date(d);
+    end.setHours(ch, cm, 0, 0);
+    if (end <= start) end.setDate(end.getDate() + 1);
+    out.push({ start, end });
+  }
+  return out;
+}
+
+function getOpeningStatus(){
+  const now = getCairoNow();
+  const intervals = buildIntervals(now);
+  const current = intervals.find(i => now >= i.start && now < i.end);
+  if (current) {
+    return { open: true, ms: current.end - now, until: current.end };
+  }
+  const next = intervals
+    .filter(i => i.start > now)
+    .sort((a,b) => a.start - b.start)[0];
+  if (next) {
+    return { open: false, ms: next.start - now, until: next.start };
+  }
+  return { open: false, ms: null, until: null };
+}
+
+function humanDur(ms){
+  if (ms == null) return "";
+  const totalM = Math.max(0, Math.round(ms / 60000));
+  const h = Math.floor(totalM / 60);
+  const m = totalM % 60;
+  if (h > 0) return `${h}${t("س|h")} ${m}${t("د|m")}`;
+  return `${m}${t("د|m")}`;
+}
+
+function renderOpen(){
+  const el = $("openBadge");
+  if (!el) return;
+  const st = getOpeningStatus();
+  if (st.open) {
+    el.className = "badge";
+    el.textContent = "🟢 " + t("مفتوح|Open") + " · " + t("يقفل بعد|closes in") + " " + humanDur(st.ms);
+  } else {
+    el.className = "badge off";
+    el.textContent = "🔴 " + t("مغلق|Closed") + " · " + t("يفتح بعد|opens in") + " " + humanDur(st.ms);
+  }
+}
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
 let OFFERS = [
   {ar:"خصم 20% على كل الوجبات البحرية", en:"20% off all seafood meals", emoji:"🔥"},
   {ar:"اشترِ 2 جمبري واحصل على أرز مجاناً", en:"Buy 2 shrimp get free rice", emoji:"🎁"},
@@ -702,14 +991,14 @@ let LOY = {stamps:0, orders:0, coupon:null};
 let tipPct = 0;
 let successTimer;
 
-/* URL params to override offers / catch */
+/* URL params */
 try {
   const qs = new URLSearchParams(location.search);
   const urlOffer = qs.get("offer"); if (urlOffer) OFFERS.unshift({ar:urlOffer, en:urlOffer, emoji:"🔥"});
   const urlCatch = qs.get("catch"); if (urlCatch) CATCH = urlCatch;
 } catch(e) {}
 
-/* ===== PWA manifest (runtime) ===== */
+/* PWA manifest */
 (function(){
   try {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#d9781f"/><text x="50" y="72" font-size="60" text-anchor="middle">🦞</text></svg>`;
@@ -751,7 +1040,6 @@ const card = i => `<div class="card">${POPULAR.has(i) ? `<span class="pop-badge"
 function saveCart(){ try{ localStorage.setItem("aj_cart", JSON.stringify(cart)); }catch(e){} }
 function loadCart(){ try{ const r = localStorage.getItem("aj_cart"); if(r) Object.assign(cart, JSON.parse(r)); }catch(e){} }
 
-/* ===== NEW: localStorage helpers ===== */
 function loadLoyalty(){ try{ const r = localStorage.getItem("aj_loyalty"); if(r) Object.assign(LOY, JSON.parse(r)); }catch(e){} }
 function saveLoyalty(){ try{ localStorage.setItem("aj_loyalty", JSON.stringify(LOY)); }catch(e){} }
 function getLastOrder(){ try{ return JSON.parse(localStorage.getItem("aj_last_order") || "null"); }catch(e){ return null; } }
@@ -762,33 +1050,15 @@ function applyLang(){
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
   if ($("langCur")) $("langCur").textContent = L.toUpperCase();
   document.querySelectorAll("#langMenu button").forEach(b => b.classList.toggle("on", b.dataset.lang === L));
-  if ($("loaderName")) $("loaderName").textContent = L === "ar" ? "أبو جلمبو" : "Abo Jalambo";
+  if ($("loaderName")) $("loaderName").textContent = L === "ar" ? CONFIG.nameAr : CONFIG.nameEn;
   if ($("revName")) $("revName").placeholder = t("اسمك (اختياري)|Your name (optional)");
   if ($("revText")) $("revText").placeholder = t("اكتب رأيك (اختياري)|Write your review (optional)");
   if ($("curCur")) $("curCur").textContent = CUR;
   renderMyReview();
+  updateRatesUI();
 }
 
-function getCairoTime(){
-  try {
-    const fmt = new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",hour:"numeric",minute:"numeric",hourCycle:"h23"});
-    const parts = fmt.formatToParts(new Date());
-    return { h: parseInt(parts.find(p=>p.type==="hour").value,10), m: parseInt(parts.find(p=>p.type==="minute").value,10) };
-  } catch(e) { const d = new Date(); return { h: d.getHours(), m: d.getMinutes() }; }
-}
-
-function renderOpen(){
-  const el = $("openBadge"); if(!el) return;
-  const {h, m} = getCairoTime();
-  const total = h*60 + m;
-  const isOpen = h >= 10 || h < 1;
-  let rem = isOpen ? (h >= 10 ? 1500 - total : 60 - total) : 600 - total;
-  if (rem < 0) rem = 0;
-  const hrs = Math.floor(rem / 60), mins = rem % 60;
-  const ts = hrs > 0 ? `${hrs}${t("س|h")} ${mins}${t("د|m")}` : `${mins}${t("د|m")}`;
-  if (isOpen) { el.textContent = `🟢 ${t("مفتوح|Open")} · ${t("يقفل بعد|closes in")} ${ts}`; el.className = "badge"; }
-  else { el.textContent = `🔴 ${t("مغلق|Closed")} · ${t("يفتح بعد|opens in")} ${ts}`; el.className = "badge off"; }
-}
+function renderOpen(){ /* defined above */ }
 
 let myStars = 0;
 function paintStars(n){ document.querySelectorAll("#starInput button").forEach(b => b.classList.toggle("on", +b.dataset.star <= n)); }
@@ -816,15 +1086,15 @@ $("sendReview").onclick = () => {
   const msg = L === "ar"
     ? `تقييم جديد من الموقع\nالنجوم: ${"⭐".repeat(rev.stars)} (${rev.stars}/5)\nالاسم: ${rev.name || "زبون"}\nالرأي: ${rev.text || "-"}`
     : `New website review\nStars: ${rev.stars}/5\nName: ${rev.name || "Guest"}\nReview: ${rev.text || "-"}`;
-  window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(msg), "_blank");
   $("revText").value = ""; $("revName").value = ""; myStars = 0; paintStars(0);
 };
 
-/* ===== NEW: Offers / Catch / Loyalty / Again renderers ===== */
+/* ===== OFFERS / CATCH / LOYALTY ===== */
 function updateCountdown(){
   try {
     const now = new Date();
-    const cairo = new Date(now.toLocaleString("en-US", {timeZone:"Africa/Cairo"}));
+    const cairo = new Date(now.toLocaleString("en-US", {timeZone: CONFIG.timezone}));
     const end = new Date(cairo); end.setHours(23,59,59,999);
     let diff = Math.max(0, end - cairo);
     const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
@@ -899,6 +1169,7 @@ function render(rebuildStrip = false){
 
   draw(); feast(false); renderOpen();
   renderOffers(); renderCatch(); renderLoyalty(); renderAgainBtn();
+  updateRatesUI();
 
   if (!stripBuilt || rebuildStrip) {
     const pics = [7,9,6,0,17,21,32,4,13,42].map(i => `<img data-see="${i}" alt="${name(i)}" src="https://yallamenu.shop/uploads/restorants/${all[i].img}_large.jpg" onerror="this.style.display='none'">`).join("");
@@ -1040,7 +1311,14 @@ $("shut").onclick = () => $("panel").hidden = true;
 $("search").oninput = () => render(false);
 $("type").onchange = draw;
 
-/* ===== NEW: currency ===== */
+$("clearCart").onclick = () => {
+  Object.keys(cart).forEach(k => delete cart[k]);
+  tipPct = 0;
+  document.querySelectorAll("#tipRow button").forEach(x => x.classList.toggle("on", x.dataset.tip === "0"));
+  saveCart(); draw();
+};
+
+/* ===== CURRENCY UI ===== */
 $("curBtn").onclick = e => { e.stopPropagation(); $("curMenu").hidden = !$("curMenu").hidden; $("langMenu").hidden = true; };
 $("curMenu").onclick = e => {
   const b = e.target.closest("button[data-cur]"); if(!b) return;
@@ -1049,13 +1327,13 @@ $("curMenu").onclick = e => {
   $("curCur").textContent = CUR;
   $("curMenu").hidden = true;
   document.querySelectorAll("#curMenu button").forEach(x => x.classList.toggle("on", x.dataset.cur === CUR));
-  render(true);
+  render(false);
 };
 $("langBtn").onclick = e => { e.stopPropagation(); $("langMenu").hidden = !$("langMenu").hidden; $("curMenu").hidden = true; };
 $("langMenu").onclick = e => { const b = e.target.closest("button[data-lang]"); if (!b) return; L = b.dataset.lang; try { localStorage.setItem("aj_lang", L); } catch(err) {} $("langMenu").hidden = true; applyLang(); render(true); };
 document.addEventListener("click", e => { if (!e.target.closest(".lang-wrap")) { $("langMenu").hidden = true; $("curMenu").hidden = true; } });
 
-/* ===== NEW: tip ===== */
+/* ===== TIP ===== */
 document.querySelectorAll("#tipRow button").forEach(b => {
   b.onclick = () => {
     tipPct = +b.dataset.tip;
@@ -1064,7 +1342,7 @@ document.querySelectorAll("#tipRow button").forEach(b => {
   };
 });
 
-/* ===== NEW: order again ===== */
+/* ===== ORDER AGAIN ===== */
 $("againBtn").onclick = () => {
   const lo = getLastOrder(); if (!lo) return;
   Object.keys(cart).forEach(k => delete cart[k]);
@@ -1073,14 +1351,15 @@ $("againBtn").onclick = () => {
   $("panel").hidden = false;
 };
 
-/* ===== NEW: booking ===== */
-$("bookBtn").onclick = e => {
-  e.preventDefault();
+/* ===== BOOKING ===== */
+function openBooking(){
   const d = new Date();
   $("bkDate").value = d.toISOString().slice(0,10);
   $("bkTime").value = "20:00";
   $("bookModal").hidden = false;
-};
+}
+$("bookBtn").onclick = e => { e.preventDefault(); openBooking(); };
+$("quickBook").onclick = e => { e.preventDefault(); openBooking(); };
 $("bookClose").onclick = () => $("bookModal").hidden = true;
 $("bkSend").onclick = () => {
   const d = $("bkDate").value, ti = $("bkTime").value, n = $("bkPpl").value;
@@ -1089,15 +1368,24 @@ $("bkSend").onclick = () => {
   const msg = L === "ar"
     ? `حجز ترابيزة\nالتاريخ: ${d}\nالوقت: ${ti}\nعدد الأفراد: ${n}\nالاسم: ${nm}\nالموبايل: ${tel}\nملاحظات: ${note || "-"}`
     : `Table booking\nDate: ${d}\nTime: ${ti}\nGuests: ${n}\nName: ${nm}\nPhone: ${tel}\nNotes: ${note || "-"}`;
-  window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(msg), "_blank");
   $("bookModal").hidden = true;
   $("bkName").value = ""; $("bkTel").value = ""; $("bkNote").value = "";
 };
 
-/* ===== SEND ORDER ===== */
+/* ===== WHATSAPP ORDER (IMPROVED) ===== */
 $("send").onclick = () => {
-  if (!$("who").value.trim() || !$("tel").value.trim()) return alert(t("اسمك|Your name") + " + " + t("رقم الموبايل|Phone number"));
-  const type = $("type").value, typeMap = {"Dine-in":{ar:"في الصالة",en:"Dine-in"},"Takeaway":{ar:"استلام",en:"Takeaway"},"Delivery":{ar:"توصيل",en:"Delivery"}};
+  // 1) Validate cart
+  if (!Object.keys(cart).length) {
+    alert(t("السلة فاضية. ضيف أطباق الأول.|Please add items to your cart first"));
+    return;
+  }
+  if (!$("who").value.trim() || !$("tel").value.trim()) {
+    alert(t("اسمك|Your name") + " + " + t("رقم الموبايل|Phone number"));
+    return;
+  }
+  const type = $("type").value;
+  const typeMap = {"Dine-in":{ar:"في الصالة",en:"Dine-in"},"Takeaway":{ar:"استلام",en:"Takeaway"},"Delivery":{ar:"توصيل",en:"Delivery"}};
   const typeLabel = L === "ar" ? typeMap[type].ar : typeMap[type].en;
   const items = Object.entries(cart).map(([key, q]) => { const ci = getCartItem(key); return `- ${ci.enLabel} (${ci.arLabel}) × ${q}`; }).join("\n");
   const total = draw();
@@ -1107,80 +1395,176 @@ $("send").onclick = () => {
   const msg = L === "ar"
     ? `طلب جديد: ${typeLabel}\nالاسم: ${$("who").value}\nالموبايل: ${$("tel").value}\n${$("note").value}\n${items}\nالإجمالي: ${total}${curRef}${tipStr}\n${$("extra").value}`
     : `New order: ${typeLabel}\nName: ${$("who").value}\nPhone: ${$("tel").value}\n${$("note").value}\n${items}\nTotal: ${total}${curRef}${tipStr}\n${$("extra").value}`;
-  window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
+
+  // 2) Open WhatsApp with prefilled message
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(msg), "_blank");
+
+  // 3) Save last order for "Order again" — do NOT clear cart
   saveLastOrder();
   addLoyaltyStamp();
-  Object.keys(cart).forEach(k => delete cart[k]); saveCart();
-  tipPct = 0; document.querySelectorAll("#tipRow button").forEach(x => x.classList.toggle("on", x.dataset.tip === "0"));
-  draw();
-  $("panel").hidden = true; $("who").value = ""; $("tel").value = ""; $("note").value = ""; $("extra").value = "";
+
+  // 4) Close panel, show instructions (NOT a false confirmation)
+  $("panel").hidden = true;
   showSuccess();
 };
 
-document.addEventListener("click", e => { const i = e.target.dataset.see; if (i === undefined) return; openItemModal(+i); });
-document.querySelectorAll(".map").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=6R8Q%2BQ6%20Hurghada");
-$("shareBtn").onclick = e => { e.preventDefault(); const url = "https://myweb10.github.io/Abo-Jalambo/#menu"; const text = t("أبو جلمبو - مأكولات بحرية في الغردقة|Abo Jalambo - Seafood in Hurghada"); if (navigator.share) navigator.share({title: text, url}).catch(()=>{}); else window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank"); };
+function showSuccess(){
+  const s = $("success");
+  s.hidden = false;
+  $("successTitle").textContent = t("تم تجهيز رسالتك|Your message is ready");
+  $("successText").textContent = t("افتح واتساب واضغط إرسال لتأكيد الطلب. السلة محفوظة لحد ما تفضيها.|Open WhatsApp and press Send to confirm. Your cart is saved until you clear it.");
+  confetti();
+  clearTimeout(successTimer);
+  successTimer = setTimeout(() => { s.hidden = true; }, 9000);
+}
+$("successClose").onclick = () => $("success").hidden = true;
 
+/* ===== CONFetti ===== */
+function confetti(){
+  const colors = ["#d9781f", "#ffc46b", "#25d366", "#2563eb", "#a12626"];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "%";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = Math.random() * 0.5 + "s";
+    c.style.animationDuration = 1.5 + Math.random() * 1.5 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3500);
+  }
+}
+
+/* ===== SHARE / MAP / CALL / WHATSAPP via CONFIG ===== */
+document.querySelectorAll(".map").forEach(a => {
+  a.href = CONFIG.mapsDirections;
+});
+$("gReviewBtn").href = CONFIG.mapsUrl;
+$("qaWa").href = `https://wa.me/${CONFIG.whatsapp}`;
+$("qaCall").href = `tel:${CONFIG.phone}`;
+$("qaMap").href = CONFIG.mapsDirections;
+$("callBtn").href = `tel:${CONFIG.phone}`;
+$("waBtn").href = `https://wa.me/${CONFIG.whatsapp}`;
+
+$("shareBtn").onclick = e => {
+  e.preventDefault();
+  const url = location.href;
+  const text = t("أبو جلمبو - مأكولات بحرية في الغردقة|Abo Jalambo - Seafood in Hurghada");
+  if (navigator.share) navigator.share({title: text, url}).catch(()=>{});
+  else window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
+};
+
+/* ===== VISUAL EFFECTS ===== */
 function makeBubbles(){ const box = $("bubbles"); if (!box) return; box.innerHTML = ""; for (let i = 0; i < 10; i++) { const b = document.createElement("span"); b.className = "bubble"; const size = 8 + Math.random() * 24; b.style.left = Math.random() * 100 + "%"; b.style.width = b.style.height = size + "px"; b.style.animationDuration = (10 + Math.random() * 9) + "s"; b.style.animationDelay = (-Math.random() * 12) + "s"; box.appendChild(b); } }
 function makeSwimFish(){ const box = $("swimfish"); if (!box) return; box.innerHTML = ""; ["🐟","🐠","🦐"].forEach(e => { const f = document.createElement("span"); f.className = "swim-fish"; f.textContent = e; f.style.top = (18 + Math.random() * 55) + "%"; f.style.animationDuration = (24 + Math.random() * 16) + "s"; f.style.animationDelay = (-Math.random() * 20) + "s"; box.appendChild(f); }); }
 function setupCursor(){ if (!matchMedia("(min-width:1024px) and (hover:hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const f = document.createElement("span"); f.className = "cursor-fish"; f.textContent = "🐟"; document.body.appendChild(f); let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy, lastMove = 0, running = false; document.addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); f.style.opacity = "0.8"; if (!running) { running = true; loop(); } }, {passive:true}); function loop(){ cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; f.style.transform = `translate(${cx - 9}px, ${cy - 9}px)`; if (performance.now() - lastMove < 2200) requestAnimationFrame(loop); else { running = false; f.style.opacity = "0"; } } }
-function animateCount(el){ const target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10), start = performance.now(), dur = 1100; function tick(t){ const p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3), v = target * eased; el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(tick); else el.textContent = dec ? target.toFixed(dec) : Math.round(target).toLocaleString("en-US"); } requestAnimationFrame(tick); }
-document.querySelectorAll("[data-count]").forEach(animateCount);
 
-async function loadWeather(){
-  try {
-    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=27.2579&longitude=33.8116&current=temperature_2m");
-    const d = await r.json();
-    const temp = Math.round(d.current.temperature_2m);
-    const el = $("weather");
-    if (el) { el.textContent = `🌡️ ${temp}°C ${t("في الغردقة|in Hurghada")}`; el.hidden = false; }
-    const ws = $("wSuggest");
-    if (ws) {
-      if (temp >= 30) ws.textContent = "🥗 " + t("حر النهاردة — جرب سلطة سي فود|Hot today — try seafood salad");
-      else if (temp <= 20) ws.textContent = "🍲 " + t("برد — جرب شوربة ساخنة|Cold — try hot soup");
-      else ws.textContent = "🐟 " + t("الجو مثالي — جرب صيد اليوم|Perfect weather — try catch of the day");
-      ws.hidden = false;
-    }
-  } catch(e) {}
+/* ===== COUNTER ANIMATION ===== */
+function animateCount(el){
+  const target = parseFloat(el.dataset.count);
+  const dec = +el.dataset.dec || 0;
+  const start = performance.now();
+  const dur = 1200;
+  function step(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = target * eased;
+    el.textContent = dec ? val.toFixed(dec) : Math.round(val).toLocaleString("en-US");
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = dec ? target.toFixed(dec) : target.toLocaleString("en-US");
+  }
+  requestAnimationFrame(step);
 }
 
-function confetti(){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const colors = ["#ffc46b","#ff6a4d","#1e7d3a","#25d366","#3b82f6","#d9781f"]; for (let i = 0; i < 45; i++) { const c = document.createElement("div"); c.className = "confetti"; c.style.left = Math.random() * 100 + "%"; c.style.background = colors[i % colors.length]; c.style.animationDelay = (Math.random() * 0.35) + "s"; c.style.animationDuration = (1.5 + Math.random() * 1.4) + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 3500); } }
-
-function showSuccess(){
-  const s = $("success");
-  $("successTitle").textContent = t("شكراً!|Thank you!");
-  $("successText").textContent = t("طلبك اتبعث على واتساب|Your order was sent to WhatsApp");
-  s.hidden = false;
-  confetti();
-  clearTimeout(successTimer);
-  successTimer = setTimeout(() => { s.hidden = true; }, 8000);
+/* ===== PROGRESS BAR ===== */
+function updateProgress(){
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  $("progress").style.width = (pct || 0) + "%";
 }
-$("successClose").onclick = () => { clearTimeout(successTimer); $("success").hidden = true; };
-$("gReviewBtn").href = "https://www.google.com/maps/search/?api=1&query=Abo+Jalambo+Hurghada";
-
-addEventListener("scroll", () => { const h = document.documentElement; $("progress").style.width = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100 + "%"; }, {passive:true});
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("panel").hidden = true; $("item").hidden = true; $("langMenu").hidden = true; $("curMenu").hidden = true; $("bookModal").hidden = true; } });
-
-function route(){ const m = location.hash === "#menu"; document.body.classList.toggle("m", m); $("wave")?.remove(); scrollTo({top:0, behavior:"instant"}); if (!m) return; const w = document.createElement("div"); w.id = "wave"; w.textContent = "🦀 " + t("أبو جلمبو|Abo Jalambo"); document.body.append(w); setTimeout(() => w.remove(), 1200); }
-function hideLoader(){ const l = $("loader"); if (!l || l.classList.contains("hide")) return; l.classList.add("hide"); setTimeout(() => l.remove(), 500); }
-
-addEventListener("load", () => setTimeout(hideLoader, 350));
-setTimeout(hideLoader, 1200);
 
 /* ===== INIT ===== */
-loadLoyalty();
-loadCart();
-applyLang();
-makeBubbles();
-makeSwimFish();
-setupCursor();
-loadWeather();
-document.querySelectorAll("#curMenu button").forEach(x => x.classList.toggle("on", x.dataset.cur === CUR));
-render(true);
-route();
-setTimeout(cycleProof, 3000);
-setInterval(renderOpen, 60000);
-addEventListener("hashchange", route);
+window.addEventListener("load", () => {
+  setTimeout(() => $("loader").classList.add("hide"), 350);
+
+  applyLang();
+  loadCart();
+  loadLoyalty();
+  render(true);
+
+  // Open/close badge — refresh every 30s
+  renderOpen();
+  setInterval(renderOpen, 30000);
+
+  // Live currency rates
+  loadRates();
+
+  // Counter animation on scroll into view
+  const counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { animateCount(e.target); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(el => obs.observe(el));
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  // Visual effects
+  makeBubbles();
+  makeSwimFish();
+  setupCursor();
+  cycleProof();
+
+  // Scroll progress
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+});
+
+/* keyboard: ESC closes modals */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    $("item").hidden = true;
+    $("bookModal").hidden = true;
+    $("panel").hidden = true;
+    $("success").hidden = true;
+    $("langMenu").hidden = true;
+    $("curMenu").hidden = true;
+  }
+});
 </script>
+<script>
+/* تشغيل صفحة المنيو */
+(function(){
+  function route(){
+    var m = location.hash === "#menu";
+    document.body.classList.toggle("m", m);
+    window.scrollTo({top:0, behavior:"instant"});
+    var old = document.getElementById("menuAnim"); if (old) old.remove();
+    if (!m) return;
+    var a = document.createElement("div");
+    a.id = "menuAnim";
+    a.innerHTML = '<span>🦀</span><b>Abo Jalambo</b><i>🐟 🦐 🐙</i>';
+    a.onclick = function(){ a.remove(); };
+    document.body.appendChild(a);
+    setTimeout(function(){ a.remove(); }, 1800);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<style>
+/* أنيميشن فتح المنيو */
+#menuAnim{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#f29a3d,#b95a10);color:#fff;animation:maWave 1.8s ease-in-out forwards}
+#menuAnim span{font-size:5.5rem;animation:maCrab 1s both}
+#menuAnim b{font-size:2.4rem}
+#menuAnim i{font-style:normal;font-size:2rem;animation:maFish 1.4s both}
+@keyframes maWave{0%{transform:translateY(100%)}30%,65%{transform:none}100%{transform:translateY(-110%);border-radius:0 0 50% 50%}}
+@keyframes maCrab{from{transform:translateX(60vw) rotate(60deg)}}
+@keyframes maFish{from{transform:translateX(-60vw)}}
+/* عروض ومكافآت لسه المطعم ما وافقش عليها: امسح السطر ده لإظهارها */
+#offersSection,#catchSection,#loyaltySection,#proof{display:none!important}
+</style>
 </body>
 </html>
