@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>أبو جلمبو | مأكولات بحرية في الغردقة</title>
-<meta name="description" content="أبو جلمبو — مأكولات بحرية طازجة على شارع شيراتون، الغردقة. تقييم 4.9 من 1,171 مراجعة. منيو عربي وإنجليزي وروسي وألماني وطلب واتساب.">
+<meta name="description" content="أبو جلمبو — مأكولات بحرية طازجة على شارع شيراتون، الغردقة. تقييم 4.9 من 1,171 مراجعة. منيو بـ10 لغات وطلب واتساب.">
 <meta name="theme-color" content="#d9781f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦞</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23d9781f'/><text x='50' y='72' font-size='60' text-anchor='middle'>🦞</text></svg>">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="Abo Jalambo | Fresh Seafood in Hurghada">
 <meta property="og:description" content="★4.9 from 1,171 Google reviews. Fresh catch daily on Sheraton Road, Hurghada. Menu & WhatsApp ordering.">
 <meta property="og:image" content="https://yallamenu.shop/uploads/restorants/3c6aeb2b-ef5c-48d9-813b-182663755421_large.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abo Jalambo">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -56,14 +60,15 @@ header .btn.ghost:hover{background:rgba(255,255,255,.15);color:#fff}
 
 nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 12px rgba(0,0,0,.07)}
 .brand{font:1.5rem Rakkas;color:#c96a17;line-height:1}
-nav .links{display:flex;gap:10px;align-items:center}
+nav .links{display:flex;gap:6px;align-items:center}
 nav .links a{font-weight:700;font-size:.9rem;color:var(--ink);padding:6px 8px}
 .lang-wrap{position:relative}
-#langBtn{font:700 .82rem 'IBM Plex Sans Arabic',sans-serif;padding:6px 12px;border-radius:50px;border:1px solid #e3b27a;background:#fff;color:var(--ink);min-height:34px;gap:4px}
-#langBtn:hover{background:#fff3e2;box-shadow:none}
-#langMenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.18);min-width:145px;z-index:80;display:grid;gap:4px}
-#langMenu button{width:100%;justify-content:flex-start;border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:10px;font-size:.9rem;min-height:38px}
-#langMenu button:hover,#langMenu button.on{background:#fff3e2;color:#c96a17}
+#langBtn,#curBtn{font:700 .82rem 'IBM Plex Sans Arabic',sans-serif;padding:6px 11px;border-radius:50px;border:1px solid #e3b27a;background:#fff;color:var(--ink);min-height:34px;gap:4px;cursor:pointer}
+#langBtn:hover,#curBtn:hover{background:#fff3e2;box-shadow:none}
+#langMenu,#curMenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.18);min-width:175px;max-height:70vh;overflow:auto;z-index:80;display:grid;gap:4px}
+#curMenu{min-width:135px}
+#langMenu button,#curMenu button{width:100%;justify-content:flex-start;border:0;background:transparent;color:var(--ink);padding:8px 11px;border-radius:10px;font-size:.88rem;min-height:36px}
+#langMenu button:hover,#langMenu button.on,#curMenu button:hover,#curMenu button.on{background:#fff3e2;color:#c96a17}
 
 header{position:relative;overflow:hidden;min-height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:96px 16px 72px;background:linear-gradient(rgba(6,34,47,.72),rgba(6,34,47,.9)),url(https://yallamenu.shop/uploads/restorants/3c6aeb2b-ef5c-48d9-813b-182663755421_large.jpg) center/cover;color:#fff}
 .hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;max-width:720px}
@@ -116,7 +121,6 @@ h2{font-size:clamp(1.9rem,7vw,2.6rem);color:#c96a17;margin-bottom:14px}
 .info small{display:block;color:#c96a17;font-weight:600;margin-top:6px;font-size:.8rem}
 iframe{width:100%;height:240px;border:0;border-radius:16px;margin:12px 0;box-shadow:0 4px 14px rgba(106,58,10,.08)}
 
-/* ===== REVIEW BOX ===== */
 .review-box{max-width:560px;margin:0 auto 22px;background:#fffdf9;border:2px solid #f0d7b8;border-radius:20px;padding:18px 16px;box-shadow:0 6px 20px rgba(106,58,10,.08)}
 .review-box h3{font:1.5rem Rakkas,serif;color:#c96a17;margin-bottom:4px}
 .review-box p.sub{font-size:.85rem;color:#8a5522;margin-bottom:10px}
@@ -161,25 +165,23 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 .line button{padding:2px 10px;margin:0 2px;font-size:.85rem;min-height:30px}
 #panel input,#panel select,#panel textarea{width:100%;max-width:500px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e6d3bd;background:#fff;color:var(--ink);margin-top:7px}
 
-/* ===== ITEM POPUP WITH OPTIONS (LIKE SCREENSHOTS) ===== */
 #item{position:fixed;inset:auto 0 0;z-index:85;max-width:460px;max-height:90vh;overflow:auto;margin:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:start;box-shadow:0 -10px 60px rgba(0,0,0,.45);background:#fffdf9;color:var(--ink);border:1px solid #f0d7b8}
 @media(min-width:600px){#item{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px}}
 .item-head{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);position:relative}
 .item-head img{width:74px;height:74px;border-radius:14px;object-fit:cover;flex-shrink:0;background:#f3ece2}
 .item-head .cat-pill{display:inline-block;font-size:.68rem;font-weight:700;color:#b85f12;background:#ffeed9;padding:2px 9px;border-radius:50px}
-.item-head h2{font:700 1.25rem 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);margin:3px 0 0;line-height:1.25}
+.item-head h2{font:700 1.2rem 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);margin:3px 0 0;line-height:1.25}
 .item-head small{display:block;font-size:.78rem;color:#8a5522}
 #itemClose{position:absolute;top:0;inset-inline-end:0;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:#fff;border:1px solid #e6d3bd;color:var(--ink);font-size:1rem}
 .opt-head{font-size:.85rem;font-weight:700;color:#8a5522;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
 .opts-list{display:grid;gap:8px}
 .opt-card{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:14px;border:1.5px solid #e8d6bf;background:#fff;cursor:pointer;transition:border-color .18s,background .18s;margin:0!important}
 .opt-card.on{border-color:var(--orange);background:#fff6ea;box-shadow:0 3px 12px rgba(217,120,31,.12)}
-.opt-card input{display:none}
-.opt-left{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.opt-left{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem}
 .opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid #c9b299;display:grid;place-items:center}
 .opt-card.on .opt-radio{border-color:var(--orange)}
 .opt-card.on .opt-radio::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
-.opt-price{background:#fff;border:1px solid #f0d7b8;color:#c96a17;font-weight:700;font-size:.84rem;padding:4px 11px;border-radius:50px;white-space:nowrap}
+.opt-price{background:#fff;border:1px solid #f0d7b8;color:#c96a17;font-weight:700;font-size:.82rem;padding:4px 11px;border-radius:50px;white-space:nowrap}
 .opt-card.on .opt-price{background:var(--orange);color:#fff;border-color:var(--orange)}
 .qty-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed #e6d3bd}
 .qty-row span{font-weight:700;font-size:.9rem}
@@ -187,8 +189,8 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 .qty-ctrl button{width:32px;height:32px;min-height:32px;padding:0;border-radius:10px;background:#f7efe4;color:var(--ink);border:0;font-size:1.1rem}
 .qty-ctrl button:hover{background:#ffe3c2;box-shadow:none}
 .qty-ctrl b{min-width:24px;text-align:center;font-size:1rem}
-.put-btn{width:100%;margin-top:14px;background:linear-gradient(135deg,#e58a2b,#b85f12);border:0;padding:13px 18px;font-size:.98rem;box-shadow:0 6px 18px rgba(217,120,31,.35)}
-.put-btn span{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:50px;font-size:.86rem}
+.put-btn{width:100%;margin-top:14px;background:linear-gradient(135deg,#e58a2b,#b85f12);border:0;padding:13px 18px;font-size:.96rem;box-shadow:0 6px 18px rgba(217,120,31,.35)}
+.put-btn span{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:50px;font-size:.84rem}
 
 .fab{position:fixed;inset-inline-start:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;display:grid;gap:8px}
 .fab a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .18s}
@@ -203,7 +205,7 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 
 #success{position:fixed;inset:0;z-index:300;background:rgba(6,34,47,.93);display:grid;place-items:center;padding:20px;animation:fadein .3s}
 @keyframes fadein{from{opacity:0}}
-.success-inner{text-align:center;color:#fff}
+.success-inner{text-align:center;color:#fff;max-width:400px}
 .check{width:92px;height:92px;border-radius:50%;background:#1e7d3a;color:#fff;font-size:52px;display:grid;place-items:center;margin:0 auto 18px;animation:pop .45s;box-shadow:0 0 0 9px rgba(30,125,58,.2)}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 #success h2{color:var(--gold);font-size:1.8rem;margin-bottom:6px}
@@ -212,6 +214,48 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 @keyframes confettiFall{to{transform:translateY(105vh) rotate(720deg);opacity:.35}}
 
 #weather{margin:8px auto;font-weight:700;font-size:.85rem;color:#c96a17;background:#fff3e2;padding:5px 14px;border-radius:50px;display:inline-block}
+
+/* ===== NEW ===== */
+#offers{display:grid;gap:10px;max-width:960px;margin:12px auto 0}
+@media(min-width:700px){#offers{grid-template-columns:repeat(3,1fr)}}
+.offer{background:linear-gradient(135deg,#fff7ed,#ffe8c8);border:1px solid #f0cfa2;border-radius:16px;padding:14px 12px;text-align:center}
+.offer .em{font-size:1.8rem;line-height:1}
+.offer b{display:block;font:700 .95rem 'IBM Plex Sans Arabic',sans-serif;color:#c96a17;margin-top:4px;line-height:1.35}
+.offer .cd-row{font-size:.76rem;color:#8a5522;margin-top:6px}
+.offer .cd{font:700 .8rem 'IBM Plex Sans Arabic',sans-serif;color:#fff;background:#a12626;padding:2px 9px;border-radius:50px;display:inline-block;direction:ltr}
+
+#catch{background:linear-gradient(135deg,#fff7ed,#ffe8c8);border:1px solid #f0cfa2;border-radius:16px;padding:16px;max-width:560px;margin:14px auto;box-shadow:0 4px 14px rgba(106,58,10,.08);text-align:center}
+#catch h3{font:1.5rem Rakkas,serif;color:#c96a17;margin-bottom:6px}
+#catch .fish-line{font-size:.95rem;color:var(--ink)}
+#catch .fish-line b{color:#b85f12}
+
+.loyalty{background:#fff;border:1px solid #f2e6d8;border-radius:16px;padding:16px;max-width:560px;margin:14px auto;box-shadow:0 4px 14px rgba(106,58,10,.08);text-align:center}
+.loyalty h3{font:1.5rem Rakkas,serif;color:#c96a17;margin-bottom:4px}
+.loyalty>p{font-size:.85rem;color:#8a5522}
+.stamps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.stamp{width:34px;height:34px;border-radius:50%;border:2px dashed #e3b27a;display:grid;place-items:center;font-size:.85rem;color:#c96a17;background:#fffdf9;font-weight:700}
+.stamp.on{background:#d9781f;border:2px solid #d9781f;color:#fff}
+#loyaltyMsg{font-size:.86rem;font-weight:700;color:#c96a17;min-height:1.2em}
+#againBtn{margin-top:10px;background:linear-gradient(135deg,#e58a2b,#b85f12);color:#fff;border:0;padding:10px 18px;border-radius:50px;font-weight:700;box-shadow:0 6px 18px rgba(217,120,31,.35);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:.9rem;min-height:40px}
+#againBtn:hover{background:var(--orange-dark)}
+
+#bookModal{position:fixed;inset:auto 0 0;z-index:86;max-width:460px;max-height:90vh;overflow:auto;margin:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:start;box-shadow:0 -10px 60px rgba(0,0,0,.45);background:#fffdf9;color:var(--ink);border:1px solid #f0d7b8}
+@media(min-width:600px){#bookModal{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px}}
+#bookModal h2{font:700 1.15rem 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);margin-bottom:8px}
+#bookModal label{font-size:.82rem;font-weight:700;color:#8a5522;display:block;margin-top:8px}
+#bookModal input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e6d3bd;background:#fff;color:var(--ink);margin-top:5px}
+#bookClose{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:#fff;border:1px solid #e6d3bd;color:var(--ink);font-size:1rem}
+
+#tipRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+#tipRow span.lbl{width:100%;font-size:.82rem;font-weight:700;color:#8a5522}
+#tipRow button{font-size:.78rem;padding:5px 11px;min-height:30px;border:1px solid #e3b27a;background:#fff;color:var(--ink);border-radius:50px;cursor:pointer;font-weight:700}
+#tipRow button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+#wSuggest{display:inline-block;margin:6px auto;padding:6px 14px;background:#fff3e2;border-radius:50px;font-size:.84rem;font-weight:700;color:#c96a17}
+
+#proof{position:fixed;bottom:calc(146px + env(safe-area-inset-bottom));inset-inline-end:10px;z-index:45;background:#fff;border:1px solid #f2e6d8;border-radius:14px;padding:8px 13px;box-shadow:0 4px 16px rgba(0,0,0,.12);font-size:.78rem;max-width:230px;opacity:0;transform:translateX(20px);transition:opacity .4s,transform .4s;pointer-events:none;font-weight:600}
+#proof.show{opacity:1;transform:none}
+#proof b{color:#c96a17}
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -228,12 +272,28 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
   <div class="links">
     <a href="#menu" data-t="المنيو|Menu"></a>
     <div class="lang-wrap">
+      <button id="curBtn" type="button" aria-label="Currency">💱 <span id="curCur">EGP</span></button>
+      <div id="curMenu" hidden>
+        <button type="button" data-cur="EGP">🇪🇬 EGP</button>
+        <button type="button" data-cur="USD">🇺🇸 USD</button>
+        <button type="button" data-cur="EUR">🇪🇺 EUR</button>
+        <button type="button" data-cur="RUB">🇷🇺 RUB</button>
+        <button type="button" data-cur="GBP">🇬🇧 GBP</button>
+      </div>
+    </div>
+    <div class="lang-wrap">
       <button id="langBtn" type="button" aria-label="Language">🌐 <span id="langCur">AR</span> ▾</button>
       <div id="langMenu" hidden>
         <button type="button" data-lang="ar">🇪🇬 عربي</button>
         <button type="button" data-lang="en">🇬🇧 English</button>
         <button type="button" data-lang="ru">🇷🇺 Русский</button>
         <button type="button" data-lang="de">🇩🇪 Deutsch</button>
+        <button type="button" data-lang="fr">🇫🇷 Français</button>
+        <button type="button" data-lang="it">🇮🇹 Italiano</button>
+        <button type="button" data-lang="pl">🇵🇱 Polski</button>
+        <button type="button" data-lang="cs">🇨🇿 Čeština</button>
+        <button type="button" data-lang="nl">🇳🇱 Nederlands</button>
+        <button type="button" data-lang="uk">🇺🇦 Українська</button>
       </div>
     </div>
   </div>
@@ -264,8 +324,13 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
       <div class="stat"><b data-count="4.9" data-dec="1">4.9</b><span data-t="تقييم جوجل|Google rating"></span></div>
       <div class="stat"><b data-count="1171">1,171</b><span data-t="تقييم|Reviews"></span></div>
       <div class="stat"><b data-count="53">53</b><span data-t="صنف|Dishes"></span></div>
-      <div class="stat"><b data-count="4">4</b><span data-t="لغات|Languages"></span></div>
+      <div class="stat"><b data-count="10">10</b><span data-t="لغات|Languages"></span></div>
     </div>
+  </section>
+
+  <section id="offersSection">
+    <h2 data-t="🔥 عروض اليوم|🔥 Today's offers"></h2>
+    <div id="offers"></div>
   </section>
 
   <section id="feast">
@@ -274,6 +339,13 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
     <div class="acts"><button class="ghost" data-n="-1">−</button><b id="ppl"></b><button class="ghost" data-n="1">+</button></div>
     <div class="acts" id="tastes"></div>
     <div class="info" id="plan" hidden></div>
+  </section>
+
+  <section id="catchSection">
+    <div id="catch">
+      <h3 data-t="🎣 صيد اليوم|🎣 Catch of the Day"></h3>
+      <p class="fish-line" id="catchLine"></p>
+    </div>
   </section>
 
   <section id="favs">
@@ -288,14 +360,14 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
       <h3 data-t="قيّم تجربتك|Rate your experience"></h3>
       <p class="sub" data-t="اضغط على النجوم وشاركنا رأيك|Tap the stars and share your feedback"></p>
       <div class="stars-input" id="starInput" role="radiogroup" aria-label="Rating">
-        <button type="button" data-star="1" aria-label="1 star">★</button>
-        <button type="button" data-star="2" aria-label="2 stars">★</button>
-        <button type="button" data-star="3" aria-label="3 stars">★</button>
-        <button type="button" data-star="4" aria-label="4 stars">★</button>
-        <button type="button" data-star="5" aria-label="5 stars">★</button>
+        <button type="button" data-star="1">★</button>
+        <button type="button" data-star="2">★</button>
+        <button type="button" data-star="3">★</button>
+        <button type="button" data-star="4">★</button>
+        <button type="button" data-star="5">★</button>
       </div>
-      <input id="revName" placeholder="اسمك (اختياري) / Your name (optional)">
-      <textarea id="revText" placeholder="اكتب رأيك (اختياري) / Write your review (optional)"></textarea>
+      <input id="revName" placeholder="اسمك (اختياري)">
+      <textarea id="revText" placeholder="اكتب رأيك (اختياري)"></textarea>
       <div class="rev-actions">
         <button type="button" id="sendReview" data-t="أرسل التقييم|Send review"></button>
         <a class="btn ghost map" target="_blank" rel="noopener" data-t="قيّمنا على جوجل|Rate us on Google"></a>
@@ -311,13 +383,25 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
     </div>
   </section>
 
+  <section id="loyaltySection">
+    <div class="loyalty">
+      <h3 data-t="🎁 كارت الولاء|🎁 Loyalty card"></h3>
+      <p data-t="اطلب 10 مرات واحصل على وجبة مجانية|Order 10 times and get a free meal"></p>
+      <div class="stamps" id="stamps"></div>
+      <p id="loyaltyMsg"></p>
+      <button id="againBtn" type="button" hidden>🔁 <span data-t="اطلب تاني آخر طلب|Order again"></span></button>
+    </div>
+  </section>
+
   <section>
     <h2 data-t="مكاننا|Find us"></h2>
     <p data-t="شيراتون، الغردقة. فاتحين لحد 1 بالليل|Sheraton, Hurghada. Open until 1 AM"></p>
     <p id="weather" hidden></p>
+    <p id="wSuggest" hidden></p>
     <iframe title="map" loading="lazy" src="https://maps.google.com/maps?q=6R8Q%2BQ6%20Hurghada&output=embed"></iframe>
     <div class="acts">
-      <a class="btn" href="tel:+201009798362" data-t="اتصل بنا|Call us"></a>
+      <button id="bookBtn" type="button" data-t="📅 احجز ترابيزة|📅 Book a table"></button>
+      <a class="btn ghost" href="tel:+201009798362" data-t="اتصل بنا|Call us"></a>
       <a class="btn ghost" href="https://wa.me/201224354573" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn ghost" href="https://fb.com/AbuGlmboFish" target="_blank" rel="noopener">Facebook</a>
     </div>
@@ -327,7 +411,7 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 <section id="menu">
   <h2 data-t="المنيو|Menu"></h2>
   <div id="tools">
-    <input id="search" placeholder="🔍 دوّر على أكلة / Search">
+    <input id="search" placeholder="🔍 دوّر على أكلة">
     <div id="chips"></div>
   </div>
   <div id="list"></div>
@@ -348,6 +432,13 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
   </select>
   <input id="note">
   <textarea id="extra" rows="2"></textarea>
+  <div id="tipRow">
+    <span class="lbl" data-t="إكرامية للعمال|Tip for staff"></span>
+    <button type="button" data-tip="0" class="on">0%</button>
+    <button type="button" data-tip="5">5%</button>
+    <button type="button" data-tip="10">10%</button>
+    <button type="button" data-tip="15">15%</button>
+  </div>
   <p style="margin-top:8px;font-size:.85rem" data-t="الدفع كاش عند الاستلام|Payment: cash on receipt"></p>
   <div class="acts">
     <button id="send" data-t="أكد الطلب على واتساب|Confirm on WhatsApp"></button>
@@ -356,6 +447,26 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 </div>
 
 <div id="item" hidden></div>
+
+<div id="bookModal" hidden>
+  <button id="bookClose" type="button">✕</button>
+  <h2 data-t="📅 احجز ترابيزة|📅 Book a table"></h2>
+  <label data-t="التاريخ|Date"></label>
+  <input type="date" id="bkDate">
+  <label data-t="الوقت|Time"></label>
+  <input type="time" id="bkTime">
+  <label data-t="عدد الأفراد|Guests"></label>
+  <input type="number" id="bkPpl" min="1" max="20" value="4">
+  <label data-t="الاسم|Name"></label>
+  <input type="text" id="bkName">
+  <label data-t="الموبايل|Phone"></label>
+  <input type="tel" id="bkTel">
+  <label data-t="ملاحظات|Notes"></label>
+  <input type="text" id="bkNote">
+  <div class="acts" style="margin-top:14px">
+    <button type="button" id="bkSend" data-t="أكد الحجز على واتساب|Confirm on WhatsApp"></button>
+  </div>
+</div>
 
 <div class="fab">
   <a href="https://wa.me/201224354573" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -366,16 +477,21 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
   </a>
 </div>
 
+<div id="proof"></div>
+
 <div id="success" hidden>
   <div class="success-inner">
     <div class="check">✓</div>
     <h2 id="successTitle">Thank you!</h2>
     <p id="successText">Your order was sent to WhatsApp</p>
+    <div class="acts" style="margin-top:16px">
+      <a class="btn" id="gReviewBtn" target="_blank" rel="noopener" style="background:#fff;color:#c96a17;border-color:#fff">⭐ <span data-t="قيّمنا على جوجل|Rate us on Google"></span></a>
+      <button type="button" id="successClose" class="ghost" style="color:#fff;border-color:rgba(255,255,255,.5)">✕</button>
+    </div>
   </div>
 </div>
 
 <script>
-// الصيغة: عربي|إنجليزي|السعر|كود الصورة (وأوبشنز اختيارية بعد | بصيغة: عربي~إنجليزي~سعر;...)
 const M = [
 ["🍲 الشوربة|Soups",`شوربة سبيشيال|Special soup|250|24e704f0-5ed4-4205-9b06-5763a635b136
 شوربة كريمي|Creamy soup|170|c9a22a98-155c-49b5-9cc9-d9d1ad4a820a
@@ -444,111 +560,172 @@ M.forEach((c, catIdx) => c[2] = c[1].split("\n").map(r => {
       return { ar: oar, en: oen, p: +op };
     });
   }
-  const baseP = opts ? opts[0].p : p;
-  return all.push({ ar, en, p: baseP, img, opts, catIdx }) - 1;
+  return all.push({ ar, en, p: opts ? opts[0].p : p, img, opts, catIdx }) - 1;
 }));
 
 const POPULAR = new Set([1, 7, 6, 9, 17, 23, 27]);
+const LANGS = ["ar","en","ru","de","fr","it","pl","cs","nl","uk"];
 
 const detectLang = () => {
-  try { const s = localStorage.getItem("aj_lang"); if (s && ["en","ar","ru","de"].includes(s)) return s; } catch (e) {}
+  try { const s = localStorage.getItem("aj_lang"); if (s && LANGS.includes(s)) return s; } catch (e) {}
   const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0,2).toLowerCase();
-  return ["ar","ru","de"].includes(nav) ? nav : "en";
+  return LANGS.includes(nav) ? nav : "en";
 };
 let L = detectLang();
 
 const U = {};
-`Build your feast|Соберите свой пир|Stellen Sie Ihr Festmahl zusammen
-Not sure what to order? Tell us how many and what you love|Не знаете, что выбрать? Сколько вас и что вы любите?|Unsicher? Wie viele seid ihr und was mögt ihr?
-people|чел.|Personen
-Shrimp|Креветки|Garnelen
-Mix|Ассорти|Gemischt
-Octopus|Осьминог|Oktopus
-Royal|Королевский|Königlich
-A suggestion, adjust to your appetite|Это совет, меняйте по аппетиту|Ein Vorschlag, passen Sie ihn an
-Another suggestion|Другой вариант|Anderer Vorschlag
-Add it all to cart|Добавить всё в корзину|Alles in den Warenkorb
-Menu|Меню|Speisekarte
-Every dish has a story|У каждого блюда своя история|Jedes Gericht hat eine Geschichte
-Order from the menu|Заказать из меню|Aus der Karte bestellen
-Directions|Маршрут|Route
-★ 4.9 on Google, 1,171 reviews|★ 4.9 в Google, 1171 отзыв|★ 4,9 bei Google, 1.171 Bewertungen
-House favourites|Фирменные блюда|Unsere Favoriten
-Guests say|Отзывы гостей|Gäste sagen
-Rate your experience|Оцените ваш опыт|Bewerten Sie Ihr Erlebnis
-Tap the stars and share your feedback|Нажмите на звёзды и оставьте отзыв|Tippen Sie auf die Sterne und teilen Sie Ihre Meinung
-Your name (optional)|Ваше имя (необязательно)|Ihr Name (optional)
-Write your review (optional)|Напишите отзыв (необязательно)|Bewertung schreiben (optional)
-Send review|Отправить отзыв|Bewertung senden
-Rate us on Google|Оценить в Google|Bei Google bewerten
-Please choose stars first|Сначала выберите звёзды|Bitte zuerst Sterne wählen
-Thanks for your rating!|Спасибо за оценку!|Danke für Ihre Bewertung!
-Your rating|Ваша оценка|Ihre Bewertung
-Review us on Google|Оставить отзыв в Google|Bei Google bewerten
-Find us|Как нас найти|So finden Sie uns
-Sheraton, Hurghada. Open until 1 AM|Шератон, Хургада. Открыто до 1:00|Sheraton, Hurghada. Bis 1 Uhr geöffnet
-Call us|Позвонить|Anrufen
-Checkout|Оформление заказа|Kasse
-Dine-in|В зале|Im Restaurant
-Takeaway|С собой|Zum Mitnehmen
-Delivery|Доставка|Lieferung
-Payment: cash on receipt|Оплата наличными при получении|Barzahlung bei Erhalt
-Confirm on WhatsApp|Подтвердить в WhatsApp|Per WhatsApp bestätigen
-Add|Добавить|Hinzufügen
-Ask for price|Цена по запросу|Preis auf Anfrage
-View order|Ваш заказ|Bestellung ansehen
-items|блюд|Gerichte
-Subtotal|Сумма|Zwischensumme
-Delivery fee: confirmed on WhatsApp|Стоимость доставки уточним в WhatsApp|Liefergebühr per WhatsApp
- + items to confirm| + блюда с уточнением цены| + Preise auf Anfrage
-Your name|Ваше имя|Ihr Name
-Phone number|Телефон|Telefonnummer
-Table, hotel or address|Стол, отель или адрес|Tisch, Hotel oder Adresse
-Notes|Пожелания|Anmerkungen
-Search|Поиск|Suchen
-Soups|Супы|Suppen
-Meals|Блюда|Hauptgerichte
-Casseroles|Тажины|Tontopfgerichte
-Sandwiches|Сэндвичи|Sandwiches
-Rice & pasta|Рис и паста|Reis & Pasta
-Salads|Салаты|Salate
-Drinks|Напитки|Getränke
-Catch of the day|Улов дня|Fang des Tages
-Abo Jalambo | Seafood in Hurghada|Абу Джаламбо | Морепродукты в Хургаде|Abo Jalambo | Meeresfrüchte in Hurghada
-Open|Открыто|Geöffnet
-Closed|Закрыто|Geschlossen
-closes in|закрывается через|schließt in
-opens in|открывается через|öffnet in
-h|ч|Std
-m|м|Min
-Google rating|Рейтинг Google|Google-Bewertung
-Reviews|Отзывы|Bewertungen
-Dishes|Блюда|Gerichte
-Languages|Языки|Sprachen
-in Hurghada|в Хургаде|in Hurghada
-Thank you!|Спасибо!|Danke!
-Your order was sent to WhatsApp|Ваш заказ отправлен в WhatsApp|Ihre Bestellung wurde an WhatsApp gesendet
-Share|Поделиться|Teilen
-Most ordered|Часто заказывают|Beliebt
-All|Все|Alle
-Select Size / Option|Выберите размер / вариант|Größe / Option wählen
-Quantity|Количество|Menge
-Add to Cart|В корзину|In den Warenkorb
-Baladi bread|Балади (местный хлеб)|Baladi-Brot
-French bread|Французский хлеб|Französisches Brot`.split("\n").forEach(r => {
-  const [en, ru, de] = r.split("|");
-  U[en] = {ru, de};
+`Build your feast|Соберите свой пир|Stellen Sie Ihr Festmahl zusammen|Composez votre festin|Componi il tuo banchetto|Zbuduj swoją ucztę|Sestavte si hostinu|Stel uw feestmaal samen|Створіть своє свято
+Not sure what to order? Tell us how many and what you love|Не знаете, что выбрать? Сколько вас и что вы любите?|Unsicher? Wie viele seid ihr und was mögt ihr?|Pas sûr ? Dites-nous combien vous êtes et ce que vous aimez|Non sai cosa ordinare? Dicci quanti siete e cosa amate|Nie wiesz, co zamówić? Powiedz ilu was jest i co lubicie|Nevíte co objednat? Řekněte kolik vás je a co máte rádi|Niet zeker? Zeg hoeveel jullie zijn en wat jullie lekker vinden|Не знаєте, що замовити? Скажіть скільки вас і що любите
+people|чел.|Personen|pers.|persone|osób|osob|personen|осіб
+Shrimp|Креветки|Garnelen|Crevettes|Gamberi|Krewetki|Krevety|Garnalen|Креветки
+Mix|Ассорти|Gemischt|Mixte|Misto|Mieszane|Mix|Gemengd|Мікс
+Octopus|Осьминог|Oktopus|Poulpe|Polpo|Ośmiornica|Chobotnice|Octopus|Восьминіг
+Royal|Королевский|Königlich|Royal|Reale|Królewski|Královské|Koninklijk|Королівський
+A suggestion, adjust to your appetite|Это совет, меняйте по аппетиту|Ein Vorschlag, passen Sie ihn an|Une suggestion, adaptez selon votre appétit|Un suggerimento, adatta al tuo appetito|Propozycja, dopasuj do apetytu|Návrh, upravte podle chuti|Een voorstel, pas aan naar eetlust|Пропозиція, регулюйте за апетитом
+Another suggestion|Другой вариант|Anderer Vorschlag|Autre suggestion|Altro suggerimento|Inna propozycja|Jiný návrh|Ander voorstel|Інша пропозиція
+Add it all to cart|Добавить всё в корзину|Alles in den Warenkorb|Tout ajouter au panier|Aggiungi tutto al carrello|Dodaj wszystko do koszyka|Přidat vše do košíku|Alles in winkelwagen|Додати все в кошик
+Menu|Меню|Speisekarte|Menu|Menù|Menu|Menu|Menu|Меню
+Every dish has a story|У каждого блюда своя история|Jedes Gericht hat eine Geschichte|Chaque plat a une histoire|Ogni piatto ha una storia|Każde danie ma historię|Každé jídlo má příběh|Elk gerecht heeft een verhaal|Кожна страва має свою історію
+Order from the menu|Заказать из меню|Aus der Karte bestellen|Commander depuis le menu|Ordina dal menù|Zamów z menu|Objednat z menu|Bestel uit het menu|Замовити з меню
+Directions|Маршрут|Route|Itinéraire|Indicazioni|Trasa|Trasa|Route|Маршрут
+★ 4.9 on Google, 1,171 reviews|★ 4.9 в Google, 1171 отзыв|★ 4,9 bei Google, 1.171 Bewertungen|★ 4,9 sur Google, 1 171 avis|★ 4.9 su Google, 1.171 recensioni|★ 4,9 w Google, 1171 opinii|★ 4,9 na Google, 1171 recenzí|★ 4,9 op Google, 1.171 reviews|★ 4.9 у Google, 1171 відгук
+House favourites|Фирменные блюда|Unsere Favoriten|Nos favoris|I preferiti|Nasze hity|Naše oblíbené|Onze favorieten|Наші улюблені
+Guests say|Отзывы гостей|Gäste sagen|Avis des clients|Dicono gli ospiti|Mówią goście|Říkají hosté|Gasten zeggen|Кажуть гості
+Rate your experience|Оцените ваш опыт|Bewerten Sie Ihr Erlebnis|Notez votre expérience|Valuta la tua esperienza|Oceń swoje doświadczenie|Ohodnoťte zážitek|Beoordeel uw ervaring|Оцініть свій досвід
+Tap the stars and share your feedback|Нажмите на звёзды и оставьте отзыв|Tippen Sie auf die Sterne und teilen Sie Ihre Meinung|Touchez les étoiles et partagez votre avis|Tocca le stelle e condividi il tuo parere|Dotknij gwiazdek i podziel się opinią|Klepněte na hvězdy a napište názor|Tik op de sterren en deel uw mening|Натисніть на зірки та залиште відгук
+Your name (optional)|Ваше имя (необязательно)|Ihr Name (optional)|Votre nom (optionnel)|Il tuo nome (opzionale)|Twoje imię (opcjonalnie)|Vaše jméno (nepovinné)|Uw naam (optioneel)|Ваше ім'я (необов'язково)
+Write your review (optional)|Напишите отзыв (необязательно)|Bewertung schreiben (optional)|Écrire votre avis (optionnel)|Scrivi la recensione (opzionale)|Napisz opinię (opcjonalnie)|Napište recenzi (nepovinné)|Schrijf uw review (optioneel)|Напишіть відгук (необов'язково)
+Send review|Отправить отзыв|Bewertung senden|Envoyer l'avis|Invia recensione|Wyślij opinię|Odeslat recenzi|Review versturen|Надіслати відгук
+Rate us on Google|Оценить в Google|Bei Google bewerten|Notez-nous sur Google|Valutaci su Google|Oceń nas w Google|Ohodnoťte nás na Google|Beoordeel ons op Google|Оцініть нас у Google
+Please choose stars first|Сначала выберите звёзды|Bitte zuerst Sterne wählen|Choisissez d'abord les étoiles|Scegli prima le stelle|Najpierw wybierz gwiazdki|Nejprve vyberte hvězdy|Kies eerst de sterren|Спочатку виберіть зірки
+Thanks for your rating!|Спасибо за оценку!|Danke für Ihre Bewertung!|Merci pour votre note !|Grazie per la valutazione!|Dziękujemy za ocenę!|Děkujeme za hodnocení!|Bedankt voor uw beoordeling!|Дякуємо за оцінку!
+Your rating|Ваша оценка|Ihre Bewertung|Votre note|La tua valutazione|Twoja ocena|Vaše hodnocení|Uw beoordeling|Ваша оцінка
+Find us|Как нас найти|So finden Sie uns|Nous trouver|Dove siamo|Znajdź nas|Najdete nás|Vind ons|Як нас знайти
+Sheraton, Hurghada. Open until 1 AM|Шератон, Хургада. Открыто до 1:00|Sheraton, Hurghada. Bis 1 Uhr geöffnet|Sheraton, Hurghada. Ouvert jusqu'à 1h|Sheraton, Hurghada. Aperto fino all'1|Sheraton, Hurghada. Otwarte do 1:00|Sheraton, Hurghada. Otevřeno do 1:00|Sheraton, Hurghada. Open tot 1:00|Шератон, Хургада. Відчинено до 1:00
+Call us|Позвонить|Anrufen|Appelez-nous|Chiamaci|Zadzwoń|Zavolejte|Bel ons|Зателефонуйте
+Checkout|Оформление заказа|Kasse|Commande|Checkout|Kasa|Pokladna|Afrekenen|Оформлення замовлення
+Dine-in|В зале|Im Restaurant|Sur place|Al tavolo|Na miejscu|V restauraci|Ter plaatse|У залі
+Takeaway|С собой|Zum Mitnehmen|À emporter|Da asporto|Na wynos|S sebou|Afhalen|З собою
+Delivery|Доставка|Lieferung|Livraison|Consegna|Dostawa|Doručení|Bezorging|Доставка
+Payment: cash on receipt|Оплата наличными при получении|Barzahlung bei Erhalt|Paiement en espèces à la réception|Pagamento in contanti alla consegna|Płatność gotówką przy odbiorze|Platba hotově při převzetí|Betaling contant bij ontvangst|Оплата готівкою при отриманні
+Confirm on WhatsApp|Подтвердить в WhatsApp|Per WhatsApp bestätigen|Confirmer sur WhatsApp|Conferma su WhatsApp|Potwierdź na WhatsApp|Potvrdit na WhatsApp|Bevestig op WhatsApp|Підтвердити у WhatsApp
+Add|Добавить|Hinzufügen|Ajouter|Aggiungi|Dodaj|Přidat|Toevoegen|Додати
+Ask for price|Цена по запросу|Preis auf Anfrage|Prix sur demande|Prezzo su richiesta|Cena na zapytanie|Cena na dotaz|Prijs op aanvraag|Ціна за запитом
+View order|Ваш заказ|Bestellung ansehen|Voir la commande|Vedi ordine|Zobacz zamówienie|Zobrazit objednávku|Bestelling bekijken|Переглянути замовлення
+items|блюд|Gerichte|articles|articoli|pozycji|položek|items|страв
+Subtotal|Сумма|Zwischensumme|Sous-total|Subtotale|Suma|Mezisoučet|Subtotaal|Сума
+Delivery fee: confirmed on WhatsApp|Стоимость доставки уточним в WhatsApp|Liefergebühr per WhatsApp|Frais de livraison confirmés sur WhatsApp|Costo consegna confermato su WhatsApp|Koszt dostawy potwierdzany na WhatsApp|Cena doručení potvrzena na WhatsApp|Bezorgkosten bevestigd op WhatsApp|Вартість доставки уточнимо у WhatsApp
+ + items to confirm| + блюда с уточнением цены| + Preise auf Anfrage| + articles à confirmer| + articoli da confermare| + pozycje do potwierdzenia| + položky k potvrzení| + items te bevestigen| + страви за запитом
+Your name|Ваше имя|Ihr Name|Votre nom|Il tuo nome|Twoje imię|Vaše jméno|Uw naam|Ваше ім'я
+Phone number|Телефон|Telefonnummer|Téléphone|Telefono|Telefon|Telefon|Telefoon|Телефон
+Table, hotel or address|Стол, отель или адрес|Tisch, Hotel oder Adresse|Table, hôtel ou adresse|Tavolo, hotel o indirizzo|Stolik, hotel lub adres|Stůl, hotel nebo adresa|Tafel, hotel of adres|Стіл, готель або адреса
+Notes|Пожелания|Anmerkungen|Remarques|Note|Uwagi|Poznámky|Opmerkingen|Примітки
+Search|Поиск|Suchen|Rechercher|Cerca|Szukaj|Hledat|Zoeken|Пошук
+Soups|Супы|Suppen|Soupes|Zuppe|Zupy|Polévky|Soepen|Супи
+Meals|Блюда|Hauptgerichte|Plats|Piatti|Dania|Jídla|Gerechten|Страви
+Casseroles|Тажины|Tontopfgerichte|Tajines|Tegami|Tagine|Tajine|Tajines|Тажини
+Sandwiches|Сэндвичи|Sandwiches|Sandwichs|Panini|Kanapki|Sendviče|Sandwiches|Сендвічі
+Rice & pasta|Рис и паста|Reis & Pasta|Riz et pâtes|Riso e pasta|Ryż i makaron|Rýže a těstoviny|Rijst & pasta|Рис та паста
+Salads|Салаты|Salate|Salades|Insalate|Sałatki|Saláty|Salades|Салати
+Drinks|Напитки|Getränke|Boissons|Bevande|Napoje|Nápoje|Dranken|Напої
+Catch of the day|Улов дня|Fang des Tages|Pêche du jour|Pesce del giorno|Połów dnia|Úlovek dne|Vangst van de dag|Улов дня
+Abo Jalambo | Seafood in Hurghada|Абу Джаламбо | Морепродукты в Хургаде|Abo Jalambo | Meeresfrüchte in Hurghada|Abo Jalambo | Fruits de mer à Hurghada|Abo Jalambo | Frutti di mare a Hurghada|Abo Jalambo | Owoce morza w Hurghadzie|Abo Jalambo | Mořské plody v Hurghadě|Abo Jalambo | Zeevruchten in Hurghada|Абу Джаламбо | Морепродукти в Хургаді
+Open|Открыто|Geöffnet|Ouvert|Aperto|Otwarte|Otevřeno|Open|Відчинено
+Closed|Закрыто|Geschlossen|Fermé|Chiuso|Zamknięte|Zavřeno|Gesloten|Зачинено
+closes in|закрывается через|schließt in|ferme dans|chiude tra|zamyka za|zavírá za|sluit over|зачиняється через
+opens in|открывается через|öffnet in|ouvre dans|apre tra|otwiera za|otevírá za|opent over|відчиняється через
+h|ч|Std|h|h|g|h|u|год
+m|м|Min|min|min|min|min|min|хв
+Google rating|Рейтинг Google|Google-Bewertung|Note Google|Valutazione Google|Ocena Google|Hodnocení Google|Google-beoordeling|Рейтинг Google
+Reviews|Отзывы|Bewertungen|Avis|Recensioni|Opinie|Recenze|Reviews|Відгуки
+Dishes|Блюда|Gerichte|Plats|Piatti|Dania|Jídla|Gerechten|Страви
+Languages|Языки|Sprachen|Langues|Lingue|Języki|Jazyky|Talen|Мови
+in Hurghada|в Хургаде|in Hurghada|à Hurghada|a Hurghada|w Hurghadzie|v Hurghadě|in Hurghada|в Хургаді
+Thank you!|Спасибо!|Danke!|Merci !|Grazie!|Dziękujemy!|Děkujeme!|Bedankt!|Дякуємо!
+Your order was sent to WhatsApp|Ваш заказ отправлен в WhatsApp|Ihre Bestellung wurde an WhatsApp gesendet|Votre commande a été envoyée sur WhatsApp|Il tuo ordine è stato inviato su WhatsApp|Twoje zamówienie wysłano na WhatsApp|Vaše objednávka byla odeslána na WhatsApp|Uw bestelling is naar WhatsApp verzonden|Ваше замовлення надіслано у WhatsApp
+Share|Поделиться|Teilen|Partager|Condividi|Udostępnij|Sdílet|Delen|Поділитися
+Most ordered|Часто заказывают|Beliebt|Les plus commandés|I più ordinati|Najczęściej zamawiane|Nejčastěji objednávané|Meest besteld|Найчастіше замовляють
+All|Все|Alle|Tout|Tutti|Wszystkie|Vše|Alles|Усі
+Select Size / Option|Выберите размер / вариант|Größe / Option wählen|Choisir taille / option|Scegli formato / opzione|Wybierz rozmiar / opcję|Vyberte velikost / možnost|Kies maat / optie|Оберіть розмір / варіант
+Quantity|Количество|Menge|Quantité|Quantità|Ilość|Množství|Aantal|Кількість
+Add to Cart|В корзину|In den Warenkorb|Ajouter au panier|Aggiungi al carrello|Dodaj do koszyka|Přidat do košíku|In winkelwagen|Додати в кошик
+Baladi bread|Балади (местный хлеб)|Baladi-Brot|Pain baladi|Pane baladi|Chleb baladi|Chléb baladi|Baladi-brood|Хліб баладі
+French bread|Французский хлеб|Französisches Brot|Pain français|Pane francese|Chleb francuski|Francouzský chléb|Frans brood|Французький хліб`.split("\n").forEach(r => {
+  const c = r.split("|");
+  U[c[0]] = { ru:c[1], de:c[2], fr:c[3], it:c[4], pl:c[5], cs:c[6], nl:c[7], uk:c[8] };
 });
 
 const N = {
   ru: "Фирменный суп;Сливочный суп;Обычный суп;Суп с креветками;Крабы;Кальмар;Креветки «бабочка»;Лобстер;Большая тиляпия;Блюдо «Абу Галамбо»;Ассорти;Кефаль;Скумбрия;Лосось;Рыбное филе;Креветки;Осьминог на гриле;Тажин с осьминогом;Тажин с кальмарами;Тажин с мидиями;Тажин «Сурумбак»;Тажин с креветками;Тажин ассорти;Сэндвич с филе;Сэндвич с кальмаром и яйцом;Сэндвич ассорти;Сэндвич с кольцами кальмара;Сэндвич с креветками;Белый рис;Рис ассорти;Рис с креветками;Рис с морепродуктами;Паста с креветками, белый соус;Паста с креветками, красный соус;Паста с морепродуктами, красный соус;Паста с морепродуктами, белый соус;Маринованные томаты;Баба гануш;Соленья;Тахини;Зелёный салат;Салат с копчёным лососем;Салат с морепродуктами;Содовая;Апельсиновый сок;Манговый сок;Кофе;Чай;Вода;Кола;Кефаль по-азиатски;Рыбное ассорти за кг;Тиляпия по-китайски".split(";"),
-  de: "Spezialsuppe;Cremesuppe;Klassische Suppe;Garnelensuppe;Krabbenteller;Tintenfischteller;Butterfly-Garnelen;Hummerteller;Große Tilapia;Abu-Galambo-Teller;Gemischter Teller;Meeräsche;Makrele;Lachs;Fischfilet;Garnelenteller;Gegrillter Oktopus;Oktopus-Tontopf;Calamari-Tontopf;Muschel-Tontopf;Surumbak-Tontopf;Garnelen-Tontopf;Gemischter Tontopf;Filet-Sandwich;Tintenfisch-Ei-Sandwich;Gemischtes Sandwich;Calamari-Sandwich;Garnelen-Sandwich;Reis natur;Gemischter Reis;Garnelenreis;Meeresfrüchtereis;Garnelenpasta weiß;Garnelenpasta rot;Meeresfrüchtepasta rot;Meeresfrüchtepasta weiß;Marinierte Tomaten;Baba Ghanoush;Eingelegtes Gemüse;Tahini;Grüner Salat;Räucherlachssalat;Meeresfrüchtesalat;Sodawasser;Orangensaft;Mangosaft;Kaffee;Tee;Wasser;Cola;Meeräsche asiatisch;Gemischter Fisch pro kg;Tilapia chinesisch".split(";")
+  de: "Spezialsuppe;Cremesuppe;Klassische Suppe;Garnelensuppe;Krabbenteller;Tintenfischteller;Butterfly-Garnelen;Hummerteller;Große Tilapia;Abu-Galambo-Teller;Gemischter Teller;Meeräsche;Makrele;Lachs;Fischfilet;Garnelenteller;Gegrillter Oktopus;Oktopus-Tontopf;Calamari-Tontopf;Muschel-Tontopf;Surumbak-Tontopf;Garnelen-Tontopf;Gemischter Tontopf;Filet-Sandwich;Tintenfisch-Ei-Sandwich;Gemischtes Sandwich;Calamari-Sandwich;Garnelen-Sandwich;Reis natur;Gemischter Reis;Garnelenreis;Meeresfrüchtereis;Garnelenpasta weiß;Garnelenpasta rot;Meeresfrüchtepasta rot;Meeresfrüchtepasta weiß;Marinierte Tomaten;Baba Ghanoush;Eingelegtes Gemüse;Tahini;Grüner Salat;Räucherlachssalat;Meeresfrüchtesalat;Sodawasser;Orangensaft;Mangosaft;Kaffee;Tee;Wasser;Cola;Meeräsche asiatisch;Gemischter Fisch pro kg;Tilapia chinesisch".split(";"),
+  fr: "Soupe spéciale;Soupe crémeuse;Soupe simple;Soupe aux crevettes;Plat de crabe;Plat de calmar;Plat de crevettes papillon;Plat de homard;Plat de grand tilapia;Plat Abu Glambo;Plat mixte;Plat de mulet;Plat de maquereau;Plat de saumon;Plat de filet;Plat de crevettes;Plat de poulpe grillé;Tajine de poulpe;Tajine de calamars;Tajine de moules;Tajine Surmbak;Tajine de crevettes;Tajine mixte;Sandwich au filet;Sandwich calmar-œuf;Sandwich mixte;Sandwich aux calamars;Sandwich aux crevettes;Riz nature;Riz mixte;Riz aux crevettes;Riz aux fruits de mer;Pâtes crevettes sauce blanche;Pâtes crevettes sauce rouge;Pâtes fruits de mer sauce rouge;Pâtes fruits de mer sauce blanche;Salade de tomates marinées;Baba ghanouj;Cornichons;Tahini;Salade verte;Salade de saumon fumé;Salade de fruits de mer;Eau gazeuse;Jus d'orange;Jus de mangue;Café;Thé;Eau;Cola;Mulet à l'asiatique;Poisson assorti au kilo;Tilapia à la chinoise".split(";"),
+  it: "Zuppa speciale;Zuppa cremosa;Zuppa semplice;Zuppa di gamberi;Piatto di granchio;Piatto di calamari;Piatto di gamberi farfalla;Piatto di aragosta;Piatto di tilapia grande;Piatto Abu Glambo;Piatto misto;Piatto di cefalo;Piatto di sgombro;Piatto di salmone;Piatto di filetto;Piatto di gamberi;Piatto di polpo alla griglia;Tegame di polpo;Tegame di calamari;Tegame di cozze;Tegame Surmbak;Tegame di gamberi;Tegame misto;Panino con filetto;Panino calamari e uova;Panino misto;Panino ai calamari;Panino ai gamberi;Riso bianco;Riso misto;Riso ai gamberi;Riso ai frutti di mare;Pasta gamberi salsa bianca;Pasta gamberi salsa rossa;Pasta frutti di mare salsa rossa;Pasta frutti di mare salsa bianca;Insalata di pomodori marinati;Baba ghanouj;Sottaceti;Tahina;Insalata verde;Insalata di salmone affumicato;Insalata di frutti di mare;Acqua gassata;Succo d'arancia;Succo di mango;Caffè;Tè;Acqua;Cola;Cefalo all'asiatica;Pesce misto al kg;Tilapia alla cinese".split(";"),
+  pl: "Zupa specjalna;Zupa kremowa;Zupa zwykła;Zupa z krewetkami;Danie z kraba;Danie z kałamarnicy;Danie z krewetkami butterfly;Danie z homara;Danie z dużego tilapia;Danie Abu Glambo;Danie mieszane;Danie z cefala;Danie z makreli;Danie z łososia;Danie z fileta;Danie z krewetkami;Danie z grillowanej ośmiornicy;Tagine z ośmiornicą;Tagine z kalmarami;Tagine z małżami;Tagine Surmbak;Tagine z krewetkami;Tagine mieszany;Kanapka z filetem;Kanapka z kalmarami i jajkiem;Kanapka mieszana;Kanapka z kalmarami;Kanapka z krewetkami;Ryż biały;Ryż mieszany;Ryż z krewetkami;Ryż z owocami morza;Makaron z krewetkami sos biały;Makaron z krewetkami sos czerwony;Makaron z owocami morza sos czerwony;Makaron z owocami morza sos biały;Sałatka z marynowanych pomidorów;Baba ghanouj;Ogórki kiszone;Tahini;Sałatka zielona;Sałatka z wędzonym łososiem;Sałatka z owocami morza;Woda gazowana;Sok pomarańczowy;Sok z mango;Kawa;Herbata;Woda;Cola;Cefal po azjatycku;Ryba mieszana na kg;Tilapia po chińsku".split(";"),
+  cs: "Speciální polévka;Krémová polévka;Běžná polévka;Krevetová polévka;Jídlo z krabů;Jídlo z olihní;Jídlo z krevet butterfly;Jídlo z humra;Jídlo z velkého tilapia;Jídlo Abu Glambo;Mix jídlo;Jídlo z parmice;Jídlo z makrely;Jídlo z lososa;Jídlo z filetu;Jídlo z krevet;Jídlo z grilované chobotnice;Tagine s chobotnicí;Tagine s kalamáry;Tagine se slávkami;Tagine Surmbak;Tagine s krevetami;Mix tagine;Sendvič s filetem;Sendvič s kalamáry a vejcem;Mix sendvič;Sendvič s kalamáry;Sendvič s krevetami;Bílá rýže;Mix rýže;Rýže s krevetami;Rýže s mořskými plody;Těstoviny s krevetami bílá omáčka;Těstoviny s krevetami červená omáčka;Těstoviny s mořskými plody červená omáčka;Těstoviny s mořskými plody bílá omáčka;Salát z marinovaných rajčat;Baba ghanouj;Nakládané okurky;Tahini;Zelený salát;Salát s uzeným lososem;Salát s mořskými plody;Sycená voda;Pomerančový džus;Mangový džus;Káva;Čaj;Voda;Cola;Parmice po asijsku;Smíšená ryba na kg;Tilapia po čínsku".split(";"),
+  nl: "Special soep;Romige soep;Gewone soep;Garnalensoep;Krabmaaltijd;Inktvis maaltijd;Vlindergarnalen maaltijd;Kreeftenmaaltijd;Grote tilapia maaltijd;Abu Glambo maaltijd;Mix maaltijd;Harder maaltijd;Makreel maaltijd;Zalm maaltijd;Filet maaltijd;Garnalen maaltijd;Gegrilde octopus maaltijd;Octopus tajine;Calamari tajine;Mosselen tajine;Surmbak tajine;Garnalen tajine;Mix tajine;Filet sandwich;Inktvis-ei sandwich;Mix sandwich;Calamari sandwich;Garnalen sandwich;Witte rijst;Mix rijst;Garnalenrijst;Zeevruchtenrijst;Witte garnalenpasta;Rode garnalenpasta;Rode zeevruchtenpasta;Witte zeevruchtenpasta;Gemarineerde tomatensalade;Baba ghanouj;Augurken;Tahini;Groene salade;Gerookte zalm salade;Zeevruchten salade;Spa water;Sinaasappelsap;Mangosap;Koffie;Thee;Water;Cola;Harder op Aziatische wijze;Gemengde vis per kilo;Tilapia op Chinese wijze".split(";"),
+  uk: "Фірмовий суп;Вершковий суп;Звичайний суп;Суп з креветками;Крабова страва;Страва з кальмара;Страва з креветками метелик;Страва з лобстера;Страва з великої тиляпії;Страва Абу Гламбо;Мікс страва;Страва з кефалі;Страва з макрелі;Страва з лосося;Страва з філе;Страва з креветками;Страва зі смаженим восьминогом;Тажин з восьминогом;Тажин з кальмарами;Тажин з мідіями;Тажин Сурмбак;Тажин з креветками;Мікс тажин;Сендвіч з філе;Сендвіч з кальмаром та яйцем;Мікс сендвіч;Сендвіч з кальмарами;Сендвіч з креветками;Білий рис;Мікс рис;Рис з креветками;Рис з морепродуктами;Паста з креветками білий соус;Паста з креветками червоний соус;Паста з морепродуктами червоний соус;Паста з морепродуктами білий соус;Салат з маринованих помідорів;Баба гануш;Соління;Тахіні;Зелений салат;Салат з копченим лососем;Салат з морепродуктами;Газована вода;Апельсиновий сік;Сік манго;Кава;Чай;Вода;Кола;Кефаль по-азійськи;Рибне асорті за кг;Тиляпія по-китайськи".split(";")
 };
 
 const t = s => { const [ar, en] = s.split("|"); return L === "ar" ? ar : (U[en] && U[en][L]) || en; };
 const name = i => L === "ar" ? all[i].ar : (N[L] && N[L][i]) || all[i].en;
 const optName = o => L === "ar" ? o.ar : (U[o.en] && U[o.en][L]) || o.en;
-const price = p => p ? p + (L === "ar" ? " ج" : " EGP") : t("اسأل عن السعر|Ask for price");
+
+/* ===== CURRENCY ===== */
+let CUR = "EGP";
+try { const c = localStorage.getItem("aj_cur"); if (c && ["EGP","USD","EUR","RUB","GBP"].includes(c)) CUR = c; } catch(e) {}
+const RATES = {EGP:1, USD:48.5, EUR:52.5, RUB:0.54, GBP:61.5};
+const CUR_SYM = {EGP:{ar:"ج",en:"EGP"}, USD:{ar:"$",en:"$"}, EUR:{ar:"€",en:"€"}, RUB:{ar:"₽",en:"₽"}, GBP:{ar:"£",en:"£"}};
+function fmt(p){
+  if (!p) return "";
+  if (CUR === "EGP") return p + (L === "ar" ? " ج" : " EGP");
+  const v = p / RATES[CUR];
+  const sym = CUR_SYM[CUR][L === "ar" ? "ar" : "en"];
+  return (CUR === "RUB" ? Math.round(v).toLocaleString("en-US") : v.toFixed(2)) + " " + sym;
+}
+const price = p => p ? fmt(p) : t("اسأل عن السعر|Ask for price");
+
+/* ===== NEW: state ===== */
+let OFFERS = [
+  {ar:"خصم 20% على كل الوجبات البحرية", en:"20% off all seafood meals", emoji:"🔥"},
+  {ar:"اشترِ 2 جمبري واحصل على أرز مجاناً", en:"Buy 2 shrimp get free rice", emoji:"🎁"},
+  {ar:"باقة العيلة 4 أفراد بـ1,200ج بدل 1,450ج", en:"Family combo 4 for 1,200 EGP (save 250)", emoji:"👨‍👩‍👧‍👦"}
+];
+let CATCH = "سالمون، أخطبوط، جمبري جامبو، كابوريا";
+const PROOF = [
+  {ar:"الأكثر طلباً: وجبة جمبري بترفلاي", en:"Most ordered: Shrimp butterfly meal"},
+  {ar:"الأكثر طلباً: وجبة أبو جلمبو", en:"Most ordered: Abu Glambo meal"},
+  {ar:"جديد: طاجن أخطبوط", en:"New: Octopus casserole"},
+  {ar:"1,171 عميل قيّمونا 4.9⭐", en:"1,171 customers rated us 4.9⭐"},
+  {ar:"صيد طازج كل يوم", en:"Fresh catch daily"}
+];
+let LOY = {stamps:0, orders:0, coupon:null};
+let tipPct = 0;
+let successTimer;
+
+/* URL params to override offers / catch */
+try {
+  const qs = new URLSearchParams(location.search);
+  const urlOffer = qs.get("offer"); if (urlOffer) OFFERS.unshift({ar:urlOffer, en:urlOffer, emoji:"🔥"});
+  const urlCatch = qs.get("catch"); if (urlCatch) CATCH = urlCatch;
+} catch(e) {}
+
+/* ===== PWA manifest (runtime) ===== */
+(function(){
+  try {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#d9781f"/><text x="50" y="72" font-size="60" text-anchor="middle">🦞</text></svg>`;
+    const iconData = "data:image/svg+xml," + encodeURIComponent(svg);
+    const mf = {
+      name: "Abo Jalambo", short_name: "Abo Jalambo",
+      start_url: "./", display: "standalone",
+      background_color: "#fbf8f3", theme_color: "#d9781f",
+      icons: [{ src: iconData, sizes: "192x192", type: "image/svg+xml", purpose: "any" }]
+    };
+    const href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(mf));
+    const link = document.createElement("link");
+    link.rel = "manifest"; link.href = href;
+    document.head.appendChild(link);
+  } catch(e) {}
+})();
 
 function getCartItem(key) {
   if (String(key).includes("__")) {
@@ -564,23 +741,21 @@ function getCartItem(key) {
     };
   }
   const i = Number(key), item = all[i];
-  return {
-    i, oi: -1,
-    displayName: name(i),
-    arLabel: item.ar,
-    enLabel: item.en,
-    p: item.p
-  };
+  return { i, oi: -1, displayName: name(i), arLabel: item.ar, enLabel: item.en, p: item.p };
 }
 
-function defaultKey(i) {
-  return all[i].opts ? `${i}__0` : String(i);
-}
+const defaultKey = i => all[i].opts ? `${i}__0` : String(i);
 
 const card = i => `<div class="card">${POPULAR.has(i) ? `<span class="pop-badge">🔥 ${t("الأكثر طلباً|Most ordered")}</span>` : ""}<img data-see="${i}" loading="lazy" alt="${name(i)}" src="https://yallamenu.shop/uploads/restorants/${all[i].img}_large.jpg" onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=\\'width:100%;aspect-ratio:4/3;display:grid;place-items:center;font-size:2.6rem;background:#f3ece2\\'>🦞</div>')"><h4>${name(i)}</h4><b>${price(all[i].p)}</b><button data-add="${i}">+ ${t("أضف|Add")}</button></div>`;
 
 function saveCart(){ try{ localStorage.setItem("aj_cart", JSON.stringify(cart)); }catch(e){} }
 function loadCart(){ try{ const r = localStorage.getItem("aj_cart"); if(r) Object.assign(cart, JSON.parse(r)); }catch(e){} }
+
+/* ===== NEW: localStorage helpers ===== */
+function loadLoyalty(){ try{ const r = localStorage.getItem("aj_loyalty"); if(r) Object.assign(LOY, JSON.parse(r)); }catch(e){} }
+function saveLoyalty(){ try{ localStorage.setItem("aj_loyalty", JSON.stringify(LOY)); }catch(e){} }
+function getLastOrder(){ try{ return JSON.parse(localStorage.getItem("aj_last_order") || "null"); }catch(e){ return null; } }
+function saveLastOrder(){ try{ localStorage.setItem("aj_last_order", JSON.stringify({ cart: {...cart}, ts: Date.now() })); }catch(e){} }
 
 function applyLang(){
   document.documentElement.lang = L;
@@ -590,6 +765,7 @@ function applyLang(){
   if ($("loaderName")) $("loaderName").textContent = L === "ar" ? "أبو جلمبو" : "Abo Jalambo";
   if ($("revName")) $("revName").placeholder = t("اسمك (اختياري)|Your name (optional)");
   if ($("revText")) $("revText").placeholder = t("اكتب رأيك (اختياري)|Write your review (optional)");
+  if ($("curCur")) $("curCur").textContent = CUR;
   renderMyReview();
 }
 
@@ -597,14 +773,8 @@ function getCairoTime(){
   try {
     const fmt = new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",hour:"numeric",minute:"numeric",hourCycle:"h23"});
     const parts = fmt.formatToParts(new Date());
-    return {
-      h: parseInt(parts.find(p=>p.type==="hour").value,10),
-      m: parseInt(parts.find(p=>p.type==="minute").value,10)
-    };
-  } catch(e) {
-    const d = new Date();
-    return { h: d.getHours(), m: d.getMinutes() };
-  }
+    return { h: parseInt(parts.find(p=>p.type==="hour").value,10), m: parseInt(parts.find(p=>p.type==="minute").value,10) };
+  } catch(e) { const d = new Date(); return { h: d.getHours(), m: d.getMinutes() }; }
 }
 
 function renderOpen(){
@@ -616,70 +786,102 @@ function renderOpen(){
   if (rem < 0) rem = 0;
   const hrs = Math.floor(rem / 60), mins = rem % 60;
   const ts = hrs > 0 ? `${hrs}${t("س|h")} ${mins}${t("د|m")}` : `${mins}${t("د|m")}`;
-  if (isOpen) {
-    el.textContent = `🟢 ${t("مفتوح|Open")} · ${t("يقفل بعد|closes in")} ${ts}`;
-    el.className = "badge";
-  } else {
-    el.textContent = `🔴 ${t("مغلق|Closed")} · ${t("يفتح بعد|opens in")} ${ts}`;
-    el.className = "badge off";
-  }
+  if (isOpen) { el.textContent = `🟢 ${t("مفتوح|Open")} · ${t("يقفل بعد|closes in")} ${ts}`; el.className = "badge"; }
+  else { el.textContent = `🔴 ${t("مغلق|Closed")} · ${t("يفتح بعد|opens in")} ${ts}`; el.className = "badge off"; }
 }
 
-/* ===== التقييم ===== */
 let myStars = 0;
-function paintStars(n){
-  document.querySelectorAll("#starInput button").forEach(b => {
-    b.classList.toggle("on", +b.dataset.star <= n);
-  });
-}
-
+function paintStars(n){ document.querySelectorAll("#starInput button").forEach(b => b.classList.toggle("on", +b.dataset.star <= n)); }
 function saveMyReview(r){ try { localStorage.setItem("aj_my_review", JSON.stringify(r)); } catch(e) {} }
 function loadMyReview(){ try { return JSON.parse(localStorage.getItem("aj_my_review") || "null"); } catch(e) { return null; } }
 function renderMyReview(){
   const box = $("myReviewBox"); if (!box) return;
   const r = loadMyReview();
   if (!r) { box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="my-review">
-    <div class="mr-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
-    <div class="mr-text"><b>${r.name || t("زبون|Guest")}:</b> ${r.text ? r.text : ""}</div>
-    <small>${t("تقييمك|Your rating")} · ${r.stars}/5</small>
-  </div>`;
+  box.innerHTML = `<div class="my-review"><div class="mr-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div><div class="mr-text"><b>${r.name || t("زبون|Guest")}:</b> ${r.text ? r.text : ""}</div><small>${t("تقييمك|Your rating")} · ${r.stars}/5</small></div>`;
 }
 
 document.querySelectorAll("#starInput button").forEach(b => {
-  b.addEventListener("click", () => {
-    myStars = +b.dataset.star;
-    paintStars(myStars);
-    $("revMsg").textContent = "";
-  });
+  b.addEventListener("click", () => { myStars = +b.dataset.star; paintStars(myStars); $("revMsg").textContent = ""; });
   b.addEventListener("mouseenter", () => paintStars(+b.dataset.star));
   b.addEventListener("mouseleave", () => paintStars(myStars));
 });
 
 $("sendReview").onclick = () => {
   if (!myStars) { $("revMsg").style.color = "#a12626"; $("revMsg").textContent = t("اختار النجوم الأول|Please choose stars first"); return; }
-  const rev = {
-    stars: myStars,
-    name: $("revName").value.trim(),
-    text: $("revText").value.trim(),
-    date: new Date().toISOString().slice(0,10)
-  };
-  saveMyReview(rev);
-  renderMyReview();
-  $("revMsg").style.color = "#1e7d3a";
-  $("revMsg").textContent = t("شكراً لتقييمك!|Thanks for your rating!");
+  const rev = { stars: myStars, name: $("revName").value.trim(), text: $("revText").value.trim(), date: new Date().toISOString().slice(0,10) };
+  saveMyReview(rev); renderMyReview();
+  $("revMsg").style.color = "#1e7d3a"; $("revMsg").textContent = t("شكراً لتقييمك!|Thanks for your rating!");
   confetti();
   const msg = L === "ar"
     ? `تقييم جديد من الموقع\nالنجوم: ${"⭐".repeat(rev.stars)} (${rev.stars}/5)\nالاسم: ${rev.name || "زبون"}\nالرأي: ${rev.text || "-"}`
     : `New website review\nStars: ${rev.stars}/5\nName: ${rev.name || "Guest"}\nReview: ${rev.text || "-"}`;
   window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
-  $("revText").value = "";
-  $("revName").value = "";
-  myStars = 0;
-  paintStars(0);
+  $("revText").value = ""; $("revName").value = ""; myStars = 0; paintStars(0);
 };
 
-/* ===== العزومة ===== */
+/* ===== NEW: Offers / Catch / Loyalty / Again renderers ===== */
+function updateCountdown(){
+  try {
+    const now = new Date();
+    const cairo = new Date(now.toLocaleString("en-US", {timeZone:"Africa/Cairo"}));
+    const end = new Date(cairo); end.setHours(23,59,59,999);
+    let diff = Math.max(0, end - cairo);
+    const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+    const str = `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    document.querySelectorAll("[data-cd]").forEach(el => el.textContent = str);
+  } catch(e){}
+}
+setInterval(updateCountdown, 1000);
+
+function renderOffers(){
+  const box = $("offers"); if(!box) return;
+  box.innerHTML = OFFERS.map(o => `<div class="offer"><div class="em">${o.emoji || "🔥"}</div><b>${L === "ar" ? o.ar : o.en}</b><div class="cd-row">${t("ينتهي خلال|Ends in")}: <span class="cd" data-cd>--:--:--</span></div></div>`).join("");
+  updateCountdown();
+}
+
+function renderCatch(){
+  const el = $("catchLine"); if(!el) return;
+  el.innerHTML = `<b>${t("النهاردة عندنا|Today we have")}:</b> ${CATCH}`;
+}
+
+function renderLoyalty(){
+  const box = $("stamps"); if(!box) return;
+  let h = "";
+  for (let i = 0; i < 10; i++) h += `<span class="stamp${i < LOY.stamps ? " on" : ""}">${i < LOY.stamps ? "🦞" : (i+1)}</span>`;
+  box.innerHTML = h;
+  const msg = $("loyaltyMsg");
+  if (LOY.coupon) msg.innerHTML = `🎉 <b>${t("مبروك! عندك وجبة مجانية|Congrats! You have a free meal")}</b> · ${t("الكود|Code")}: <b>${LOY.coupon}</b>`;
+  else if (LOY.stamps > 0) msg.textContent = `${LOY.stamps}/10 — ${t("باقي|Remaining")}: ${10-LOY.stamps} ${t("على وجبة مجانية|to a free meal")}`;
+  else msg.textContent = t("اطلب 10 مرات واحصل على وجبة مجانية|Order 10 times and get a free meal");
+}
+
+function renderAgainBtn(){
+  const b = $("againBtn"); if(!b) return;
+  const lo = getLastOrder();
+  b.hidden = !(lo && lo.cart && Object.keys(lo.cart).length);
+}
+
+function addLoyaltyStamp(){
+  LOY.stamps = Math.min(10, LOY.stamps + 1);
+  LOY.orders++;
+  if (LOY.stamps >= 10) {
+    LOY.coupon = "AJ-" + Math.random().toString(36).slice(2,7).toUpperCase();
+    LOY.stamps = 0;
+  }
+  saveLoyalty(); renderLoyalty();
+}
+
+function cycleProof(){
+  const el = $("proof"); if(!el) return;
+  const idx = Math.floor(Math.random() * PROOF.length);
+  const p = PROOF[idx];
+  el.innerHTML = `🔥 <b>${L === "ar" ? p.ar : p.en}</b>`;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 5000);
+}
+setInterval(cycleProof, 11000);
+
 let stripBuilt = false;
 function render(rebuildStrip = false){
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
@@ -687,18 +889,16 @@ function render(rebuildStrip = false){
 
   const q = ($("search").value || "").trim().toLowerCase();
   $("top").innerHTML = [7, 9, 6, 1].map(card).join("");
-
-  $("chips").innerHTML = `<button data-go="-1" class="${q ? "" : "active"}">${t("الكل|All")}</button>` +
-    M.map((c, n) => `<button data-go="${n}">${t(c[0])}</button>`).join("");
-
+  $("chips").innerHTML = `<button data-go="-1" class="${q ? "" : "active"}">${t("الكل|All")}</button>` + M.map((c, n) => `<button data-go="${n}">${t(c[0])}</button>`).join("");
   $("list").innerHTML = M.map((c, n) => {
-    const f = c[2].filter(i => (all[i].ar + " " + all[i].en).toLowerCase().includes(q));
+    const f = c[2].filter(i => (all[i].ar + " " + all[i].en + " " + (N[L]?.[i] || "")).toLowerCase().includes(q));
     return f.length ? `<h3 class="cat" id="c${n}"><span>${t(c[0])}</span><small>${f.length} ${t("صنف|items")}</small></h3><div class="grid">${f.map(card).join("")}</div>` : "";
   }).join("") || "<p style='padding:30px'>—</p>";
 
   [["who","اسمك|Your name"],["tel","رقم الموبايل|Phone number"],["note","الترابيزة أو الفندق أو العنوان|Table, hotel or address"],["extra","ملاحظات|Notes"],["search","دوّر على أكلة|Search"]].forEach(([id, v]) => { if($(id)) $(id).placeholder = t(v); });
 
   draw(); feast(false); renderOpen();
+  renderOffers(); renderCatch(); renderLoyalty(); renderAgainBtn();
 
   if (!stripBuilt || rebuildStrip) {
     const pics = [7,9,6,0,17,21,32,4,13,42].map(i => `<img data-see="${i}" alt="${name(i)}" src="https://yallamenu.shop/uploads/restorants/${all[i].img}_large.jpg" onerror="this.style.display='none'">`).join("");
@@ -715,46 +915,24 @@ const TASTES = [
   ["🦞","على مستوى|Royal",[7,9,6,13,41,0,21,16,51]]
 ];
 
-function shuffle(arr){
-  const b = [...arr];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-}
+function shuffle(arr){ const b = [...arr]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
 function makePicks(){
-  picks = {};
-  if (taste === null) return;
+  picks = {}; if (taste === null) return;
   const pool = shuffle(TASTES[taste][2]);
   const maxMains = Math.min(pool.length, Math.min(18, Math.max(3, people + 2)));
   const mainPool = pool.slice(0, maxMains);
   mainPool.forEach(i => { const k = defaultKey(i); picks[k] = (picks[k] || 0) + 1; });
-
   let extra = people - mainPool.length;
-  if (extra > 0) {
-    const cyc = shuffle(mainPool);
-    for (let k = 0; k < extra; k++) { const key = defaultKey(cyc[k % cyc.length]); picks[key]++; }
-  }
-
+  if (extra > 0) { const cyc = shuffle(mainPool); for (let k = 0; k < extra; k++) { const key = defaultKey(cyc[k % cyc.length]); picks[key]++; } }
   const half = Math.max(1, Math.ceil(people / 2));
-  const riceChoices = shuffle([28,29,30,31,32,33,34,35]).slice(0, people >= 8 ? 2 : 1);
-  riceChoices.forEach(i => { picks[i] = (picks[i] || 0) + half; });
-
-  const saladChoices = shuffle([36,37,38,39,40,41,42]).slice(0, people >= 6 ? 3 : 2);
+  shuffle([28,29,30,31,32,33,34,35]).slice(0, people >= 8 ? 2 : 1).forEach(i => { picks[i] = (picks[i] || 0) + half; });
   const saladQty = Math.max(1, Math.ceil(people / 3));
-  saladChoices.forEach(i => { picks[i] = (picks[i] || 0) + saladQty; });
-
+  shuffle([36,37,38,39,40,41,42]).slice(0, people >= 6 ? 3 : 2).forEach(i => { picks[i] = (picks[i] || 0) + saladQty; });
   picks[48] = (picks[48] || 0) + people;
-  const drinkChoices = shuffle([43,44,45,46,47,49]).slice(0, people >= 10 ? 2 : 1);
   const drinkQty = Math.max(1, Math.ceil(people / 2));
-  drinkChoices.forEach(i => { picks[i] = (picks[i] || 0) + drinkQty; });
-
-  if (people >= 6) {
-    const soup = shuffle([0,1,2,3])[0];
-    picks[soup] = (picks[soup] || 0) + half;
-  }
+  shuffle([43,44,45,46,47,49]).slice(0, people >= 10 ? 2 : 1).forEach(i => { picks[i] = (picks[i] || 0) + drinkQty; });
+  if (people >= 6) { const soup = shuffle([0,1,2,3])[0]; picks[soup] = (picks[soup] || 0) + half; }
 }
 
 function feast(regen = true){
@@ -767,10 +945,10 @@ function feast(regen = true){
 
 function renderPlan(){
   const sum = Object.entries(picks).reduce((a, [key, q]) => a + q * getCartItem(key).p, 0);
-  const hasAsk = Object.entries(picks).some(([key, q]) => !getCartItem(key).p);
+  const hasAsk = Object.entries(picks).some(([key]) => !getCartItem(key).p);
   $("plan").hidden = false;
   $("plan").innerHTML = Object.entries(picks).map(([key, q]) => `<p>${q} × ${getCartItem(key).displayName}</p>`).join("")
-    + `<h2>${sum ? sum + (L === "ar" ? " ج" : " EGP") : ""}${hasAsk ? (sum ? " + ?" : "?") : ""}</h2>`
+    + `<h2>${sum ? fmt(sum) : ""}${hasAsk ? (sum ? " + ?" : "?") : ""}</h2>`
     + `<small>${t("اقتراح، والكمية على حسب جوعكم|A suggestion, adjust to your appetite")}</small>`
     + `<div class="acts"><button id="takeAll">${t("ضيف الكل للسلة|Add it all to cart")}</button><button class="ghost" id="reshuffle">🎲 ${t("اقتراح تاني|Another suggestion")}</button></div>`;
 }
@@ -778,80 +956,52 @@ function renderPlan(){
 function draw(){
   let n = 0, sum = 0, ask = false;
   $("lines").innerHTML = Object.entries(cart).map(([key, q]) => {
-    const ci = getCartItem(key);
-    n += q; sum += q * ci.p; ask = ask || !ci.p;
+    const ci = getCartItem(key); n += q; sum += q * ci.p; ask = ask || !ci.p;
     return `<div class="line"><span>${ci.displayName} × ${q}</span><span><button data-add="${key}">+</button><button data-sub="${key}">−</button></span></div>`;
   }).join("");
-  const total = sum + (L === "ar" ? " ج" : " EGP") + (ask ? t(" + أصناف بالسؤال| + items to confirm") : "");
-  $("cartbar").hidden = !n;
-  if (!n) $("panel").hidden = true;
+  const tipAmount = Math.round(sum * tipPct / 100);
+  const grand = sum + tipAmount;
+  const total = fmt(grand) + (ask ? t(" + أصناف بالسؤال| + items to confirm") : "");
+  $("cartbar").hidden = !n; if (!n) $("panel").hidden = true;
   $("cartbar").innerHTML = `<span>🛒 ${n}</span><span>${t("شوف الطلب|View order")}</span><span>${total}</span>`;
-  $("sum").innerHTML = `<p><b>${t("الإجمالي|Subtotal")}: ${total}</b></p>` + ($("type").value === "Delivery" ? `<small>${t("التوصيل يتأكد على واتساب|Delivery fee: confirmed on WhatsApp")}</small>` : "");
+  $("sum").innerHTML = `<p><b>${t("الإجمالي|Subtotal")}: ${fmt(sum)}</b></p>`
+    + (tipAmount ? `<p>${t("إكرامية|Tip")} (${tipPct}%): ${fmt(tipAmount)}</p>` : "")
+    + (tipAmount ? `<p><b>${t("المجموع|Total")}: ${fmt(grand)}</b></p>` : "")
+    + ($("type").value === "Delivery" ? `<small>${t("التوصيل يتأكد على واتساب|Delivery fee: confirmed on WhatsApp")}</small>` : "");
+  window.__lastSum = sum;
   return total;
 }
 
-/* ===== فتح بوب أب الصنف مع اختيار الحجم/العيش والكمية ===== */
 let modalState = { i: null, opt: 0, qty: 1 };
 
 function openItemModal(i){
-  const item = all[i];
-  modalState = { i, opt: 0, qty: 1 };
+  const item = all[i]; modalState = { i, opt: 0, qty: 1 };
   const catLabel = t(M[item.catIdx][0]);
-  const optsHtml = item.opts ? `
-    <div class="opt-head">⚙️ ${t("اختر النوع / الحجم|Select Size / Option")}</div>
-    <div class="opts-list" id="optsList">
-      ${item.opts.map((o, oi) => `
-        <label class="opt-card${oi === 0 ? " on" : ""}" data-opt-card="${oi}">
-          <span class="opt-left"><span class="opt-radio"></span>${optName(o)}</span>
-          <span class="opt-price">${price(o.p)}</span>
-        </label>
-      `).join("")}
-    </div>
-  ` : `<div class="opt-head" style="margin-bottom:4px">💰 ${price(item.p)}</div>`;
+  const optsHtml = item.opts ? `<div class="opt-head">⚙️ ${t("اختر النوع / الحجم|Select Size / Option")}</div><div class="opts-list">${item.opts.map((o, oi) => `<label class="opt-card${oi === 0 ? " on" : ""}" data-opt-card="${oi}"><span class="opt-left"><span class="opt-radio"></span>${optName(o)}</span><span class="opt-price">${price(o.p)}</span></label>`).join("")}</div>` : `<div class="opt-head" style="margin-bottom:4px">💰 ${price(item.p)}</div>`;
 
   $("item").innerHTML = `
     <div class="item-head">
       <img src="https://yallamenu.shop/uploads/restorants/${item.img}_large.jpg" alt="${name(i)}" onerror="this.style.display='none'">
-      <div>
-        <span class="cat-pill">${catLabel}</span>
-        <h2>${name(i)}</h2>
-        <small>${L === "ar" ? item.en : item.ar}</small>
-      </div>
+      <div><span class="cat-pill">${catLabel}</span><h2>${name(i)}</h2><small>${L === "ar" ? item.en : item.ar}</small></div>
       <button id="itemClose" type="button">✕</button>
     </div>
     ${optsHtml}
-    <div class="qty-row">
-      <span>${t("الكمية|Quantity")}:</span>
-      <div class="qty-ctrl">
-        <button type="button" id="less">−</button>
-        <b id="qty">1</b>
-        <button type="button" id="more">+</button>
-      </div>
-    </div>
+    <div class="qty-row"><span>${t("الكمية|Quantity")}:</span><div class="qty-ctrl"><button type="button" id="less">−</button><b id="qty">1</b><button type="button" id="more">+</button></div></div>
     <button type="button" id="put" class="put-btn">🛍️ ${t("أضف للسلة|Add to Cart")} <span id="putTotal"></span></button>
   `;
-  $("item").hidden = false;
-  updateModalTotal();
-
+  $("item").hidden = false; updateModalTotal();
   $("itemClose").onclick = () => $("item").hidden = true;
   $("less").onclick = () => { modalState.qty = Math.max(1, modalState.qty - 1); $("qty").textContent = modalState.qty; updateModalTotal(); };
   $("more").onclick = () => { modalState.qty = Math.min(50, modalState.qty + 1); $("qty").textContent = modalState.qty; updateModalTotal(); };
-
   if (item.opts) {
     document.querySelectorAll("[data-opt-card]").forEach(el => {
-      el.onclick = () => {
-        modalState.opt = +el.dataset.optCard;
-        document.querySelectorAll("[data-opt-card]").forEach(x => x.classList.toggle("on", +x.dataset.optCard === modalState.opt));
-        updateModalTotal();
-      };
+      el.onclick = () => { modalState.opt = +el.dataset.optCard; document.querySelectorAll("[data-opt-card]").forEach(x => x.classList.toggle("on", +x.dataset.optCard === modalState.opt)); updateModalTotal(); };
     });
   }
-
   $("put").onclick = () => {
     const key = item.opts ? `${i}__${modalState.opt}` : String(i);
     cart[key] = (cart[key] || 0) + modalState.qty;
-    saveCart(); draw();
-    $("item").hidden = true;
+    saveCart(); draw(); $("item").hidden = true;
   };
 }
 
@@ -863,44 +1013,26 @@ function updateModalTotal(){
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-
   if (b.dataset.n) { people = Math.min(20, Math.max(1, people + +b.dataset.n)); feast(true); }
   if (b.dataset.taste !== undefined) { taste = +b.dataset.taste; feast(true); }
-  if (b.id === "takeAll") {
-    for (const key in picks) cart[key] = (cart[key] || 0) + picks[key];
-    saveCart(); draw(); $("panel").hidden = false;
-  }
+  if (b.id === "takeAll") { for (const key in picks) cart[key] = (cart[key] || 0) + picks[key]; saveCart(); draw(); $("panel").hidden = false; }
   if (b.id === "reshuffle") { feast(true); }
   if (b.dataset.add !== undefined) {
-    const key = b.dataset.add;
-    const itemIdx = Number(String(key).split("__")[0]);
-    if (b.closest(".card") && all[itemIdx]?.opts) {
-      openItemModal(itemIdx);
-      return;
-    }
+    const key = b.dataset.add, itemIdx = Number(String(key).split("__")[0]);
+    if (b.closest(".card") && all[itemIdx]?.opts) { openItemModal(itemIdx); return; }
     if (b.closest(".card")) {
       const img = b.closest(".card")?.querySelector("img");
       if (img && img.style.display !== "none" && matchMedia("(hover: hover)").matches) {
         const r = img.getBoundingClientRect(), f = img.cloneNode();
-        f.className = "fly"; f.removeAttribute("data-see");
-        f.style.left = r.left + r.width/2 - 28 + "px"; f.style.top = r.top + "px";
+        f.className = "fly"; f.removeAttribute("data-see"); f.style.left = r.left + r.width/2 - 28 + "px"; f.style.top = r.top + "px";
         document.body.append(f);
         f.animate([{}, {transform:`translate(${innerWidth/2 - r.left - r.width/2}px, ${innerHeight - r.top - 40}px) scale(.2) rotate(360deg)`}], {duration:600, easing:"ease-in"}).onfinish = () => f.remove();
       }
     }
-    cart[key] = (cart[key] || 0) + 1;
-    saveCart(); draw();
+    cart[key] = (cart[key] || 0) + 1; saveCart(); draw();
   }
-  if (b.dataset.sub !== undefined) {
-    const key = b.dataset.sub;
-    if (--cart[key] < 1) delete cart[key];
-    saveCart(); draw();
-  }
-  if (b.dataset.go !== undefined) {
-    const idx = +b.dataset.go;
-    if (idx === -1) { $("search").value = ""; render(); scrollTo({top:70, behavior:"smooth"}); }
-    else $("c" + idx)?.scrollIntoView({behavior:"smooth"});
-  }
+  if (b.dataset.sub !== undefined) { const key = b.dataset.sub; if (--cart[key] < 1) delete cart[key]; saveCart(); draw(); }
+  if (b.dataset.go !== undefined) { const idx = +b.dataset.go; if (idx === -1) { $("search").value = ""; render(); scrollTo({top:70, behavior:"smooth"}); } else $("c" + idx)?.scrollIntoView({behavior:"smooth"}); }
 });
 
 $("cartbar").onclick = () => $("panel").hidden = false;
@@ -908,122 +1040,91 @@ $("shut").onclick = () => $("panel").hidden = true;
 $("search").oninput = () => render(false);
 $("type").onchange = draw;
 
-$("langBtn").onclick = e => {
-  e.stopPropagation();
-  $("langMenu").hidden = !$("langMenu").hidden;
-};
-$("langMenu").onclick = e => {
-  const b = e.target.closest("button[data-lang]"); if (!b) return;
-  L = b.dataset.lang;
-  try { localStorage.setItem("aj_lang", L); } catch(err) {}
-  $("langMenu").hidden = true;
-  applyLang();
+/* ===== NEW: currency ===== */
+$("curBtn").onclick = e => { e.stopPropagation(); $("curMenu").hidden = !$("curMenu").hidden; $("langMenu").hidden = true; };
+$("curMenu").onclick = e => {
+  const b = e.target.closest("button[data-cur]"); if(!b) return;
+  CUR = b.dataset.cur;
+  try { localStorage.setItem("aj_cur", CUR); } catch(err){}
+  $("curCur").textContent = CUR;
+  $("curMenu").hidden = true;
+  document.querySelectorAll("#curMenu button").forEach(x => x.classList.toggle("on", x.dataset.cur === CUR));
   render(true);
 };
-document.addEventListener("click", e => {
-  if (!e.target.closest(".lang-wrap")) $("langMenu").hidden = true;
+$("langBtn").onclick = e => { e.stopPropagation(); $("langMenu").hidden = !$("langMenu").hidden; $("curMenu").hidden = true; };
+$("langMenu").onclick = e => { const b = e.target.closest("button[data-lang]"); if (!b) return; L = b.dataset.lang; try { localStorage.setItem("aj_lang", L); } catch(err) {} $("langMenu").hidden = true; applyLang(); render(true); };
+document.addEventListener("click", e => { if (!e.target.closest(".lang-wrap")) { $("langMenu").hidden = true; $("curMenu").hidden = true; } });
+
+/* ===== NEW: tip ===== */
+document.querySelectorAll("#tipRow button").forEach(b => {
+  b.onclick = () => {
+    tipPct = +b.dataset.tip;
+    document.querySelectorAll("#tipRow button").forEach(x => x.classList.toggle("on", x.dataset.tip === b.dataset.tip));
+    draw();
+  };
 });
 
+/* ===== NEW: order again ===== */
+$("againBtn").onclick = () => {
+  const lo = getLastOrder(); if (!lo) return;
+  Object.keys(cart).forEach(k => delete cart[k]);
+  Object.assign(cart, lo.cart);
+  saveCart(); draw();
+  $("panel").hidden = false;
+};
+
+/* ===== NEW: booking ===== */
+$("bookBtn").onclick = e => {
+  e.preventDefault();
+  const d = new Date();
+  $("bkDate").value = d.toISOString().slice(0,10);
+  $("bkTime").value = "20:00";
+  $("bookModal").hidden = false;
+};
+$("bookClose").onclick = () => $("bookModal").hidden = true;
+$("bkSend").onclick = () => {
+  const d = $("bkDate").value, ti = $("bkTime").value, n = $("bkPpl").value;
+  const nm = $("bkName").value.trim(), tel = $("bkTel").value.trim(), note = $("bkNote").value.trim();
+  if (!nm || !tel || !d || !ti) { alert(t("املأ البيانات المطلوبة|Fill required fields")); return; }
+  const msg = L === "ar"
+    ? `حجز ترابيزة\nالتاريخ: ${d}\nالوقت: ${ti}\nعدد الأفراد: ${n}\nالاسم: ${nm}\nالموبايل: ${tel}\nملاحظات: ${note || "-"}`
+    : `Table booking\nDate: ${d}\nTime: ${ti}\nGuests: ${n}\nName: ${nm}\nPhone: ${tel}\nNotes: ${note || "-"}`;
+  window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
+  $("bookModal").hidden = true;
+  $("bkName").value = ""; $("bkTel").value = ""; $("bkNote").value = "";
+};
+
+/* ===== SEND ORDER ===== */
 $("send").onclick = () => {
   if (!$("who").value.trim() || !$("tel").value.trim()) return alert(t("اسمك|Your name") + " + " + t("رقم الموبايل|Phone number"));
-  const type = $("type").value;
-  const typeMap = {"Dine-in":{ar:"في الصالة",en:"Dine-in"},"Takeaway":{ar:"استلام",en:"Takeaway"},"Delivery":{ar:"توصيل",en:"Delivery"}};
+  const type = $("type").value, typeMap = {"Dine-in":{ar:"في الصالة",en:"Dine-in"},"Takeaway":{ar:"استلام",en:"Takeaway"},"Delivery":{ar:"توصيل",en:"Delivery"}};
   const typeLabel = L === "ar" ? typeMap[type].ar : typeMap[type].en;
-  const items = Object.entries(cart).map(([key, q]) => {
-    const ci = getCartItem(key);
-    return `- ${ci.enLabel} (${ci.arLabel}) × ${q}`;
-  }).join("\n");
+  const items = Object.entries(cart).map(([key, q]) => { const ci = getCartItem(key); return `- ${ci.enLabel} (${ci.arLabel}) × ${q}`; }).join("\n");
   const total = draw();
+  const egpSum = window.__lastSum || 0;
+  const tipStr = tipPct > 0 ? (L === "ar" ? `\nإكرامية: ${tipPct}%` : `\nTip: ${tipPct}%`) : "";
+  const curRef = CUR !== "EGP" ? (L === "ar" ? ` (≈ ${egpSum} ج)` : ` (≈ ${egpSum} EGP)`) : "";
   const msg = L === "ar"
-    ? `طلب جديد: ${typeLabel}\nالاسم: ${$("who").value}\nالموبايل: ${$("tel").value}\n${$("note").value}\n${items}\nالإجمالي: ${total}\n${$("extra").value}`
-    : `New order: ${typeLabel}\nName: ${$("who").value}\nPhone: ${$("tel").value}\n${$("note").value}\n${items}\nTotal: ${total}\n${$("extra").value}`;
+    ? `طلب جديد: ${typeLabel}\nالاسم: ${$("who").value}\nالموبايل: ${$("tel").value}\n${$("note").value}\n${items}\nالإجمالي: ${total}${curRef}${tipStr}\n${$("extra").value}`
+    : `New order: ${typeLabel}\nName: ${$("who").value}\nPhone: ${$("tel").value}\n${$("note").value}\n${items}\nTotal: ${total}${curRef}${tipStr}\n${$("extra").value}`;
   window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
-  Object.keys(cart).forEach(k => delete cart[k]);
-  saveCart(); draw();
-  $("panel").hidden = true;
-  $("who").value = ""; $("tel").value = ""; $("note").value = ""; $("extra").value = "";
+  saveLastOrder();
+  addLoyaltyStamp();
+  Object.keys(cart).forEach(k => delete cart[k]); saveCart();
+  tipPct = 0; document.querySelectorAll("#tipRow button").forEach(x => x.classList.toggle("on", x.dataset.tip === "0"));
+  draw();
+  $("panel").hidden = true; $("who").value = ""; $("tel").value = ""; $("note").value = ""; $("extra").value = "";
   showSuccess();
 };
 
-document.addEventListener("click", e => {
-  const i = e.target.dataset.see;
-  if (i === undefined) return;
-  openItemModal(+i);
-});
-
+document.addEventListener("click", e => { const i = e.target.dataset.see; if (i === undefined) return; openItemModal(+i); });
 document.querySelectorAll(".map").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=6R8Q%2BQ6%20Hurghada");
+$("shareBtn").onclick = e => { e.preventDefault(); const url = "https://myweb10.github.io/Abo-Jalambo/#menu"; const text = t("أبو جلمبو - مأكولات بحرية في الغردقة|Abo Jalambo - Seafood in Hurghada"); if (navigator.share) navigator.share({title: text, url}).catch(()=>{}); else window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank"); };
 
-$("shareBtn").onclick = e => {
-  e.preventDefault();
-  const url = "https://myweb10.github.io/Abo-Jalambo/#menu";
-  const text = t("أبو جلمبو - مأكولات بحرية في الغردقة|Abo Jalambo - Seafood in Hurghada");
-  if (navigator.share) navigator.share({title: text, url}).catch(()=>{});
-  else window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank");
-};
-
-function makeBubbles(){
-  const box = $("bubbles"); if (!box) return;
-  box.innerHTML = "";
-  for (let i = 0; i < 10; i++) {
-    const b = document.createElement("span");
-    b.className = "bubble";
-    const size = 8 + Math.random() * 24;
-    b.style.left = Math.random() * 100 + "%";
-    b.style.width = b.style.height = size + "px";
-    b.style.animationDuration = (10 + Math.random() * 9) + "s";
-    b.style.animationDelay = (-Math.random() * 12) + "s";
-    box.appendChild(b);
-  }
-}
-
-function makeSwimFish(){
-  const box = $("swimfish"); if (!box) return;
-  box.innerHTML = "";
-  const emojis = ["🐟","🐠","🦐"];
-  for (let i = 0; i < 3; i++) {
-    const f = document.createElement("span");
-    f.className = "swim-fish";
-    f.textContent = emojis[i];
-    f.style.top = (18 + Math.random() * 55) + "%";
-    f.style.animationDuration = (24 + Math.random() * 16) + "s";
-    f.style.animationDelay = (-Math.random() * 20) + "s";
-    box.appendChild(f);
-  }
-}
-
-function setupCursor(){
-  if (!matchMedia("(min-width:1024px) and (hover:hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const f = document.createElement("span");
-  f.className = "cursor-fish"; f.textContent = "🐟";
-  document.body.appendChild(f);
-  let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy, lastMove = 0, running = false;
-  document.addEventListener("mousemove", e => {
-    tx = e.clientX; ty = e.clientY; lastMove = performance.now();
-    f.style.opacity = "0.8";
-    if (!running) { running = true; loop(); }
-  }, {passive:true});
-  function loop(){
-    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-    f.style.transform = `translate(${cx - 9}px, ${cy - 9}px)`;
-    if (performance.now() - lastMove < 2200) requestAnimationFrame(loop);
-    else { running = false; f.style.opacity = "0"; }
-  }
-}
-
-function animateCount(el){
-  const target = parseFloat(el.dataset.count);
-  const dec = parseInt(el.dataset.dec || 0, 10);
-  const start = performance.now(), dur = 1100;
-  function tick(t){
-    const p = Math.min((t - start) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    const v = target * eased;
-    el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US");
-    if (p < 1) requestAnimationFrame(tick);
-    else el.textContent = dec ? target.toFixed(dec) : Math.round(target).toLocaleString("en-US");
-  }
-  requestAnimationFrame(tick);
-}
+function makeBubbles(){ const box = $("bubbles"); if (!box) return; box.innerHTML = ""; for (let i = 0; i < 10; i++) { const b = document.createElement("span"); b.className = "bubble"; const size = 8 + Math.random() * 24; b.style.left = Math.random() * 100 + "%"; b.style.width = b.style.height = size + "px"; b.style.animationDuration = (10 + Math.random() * 9) + "s"; b.style.animationDelay = (-Math.random() * 12) + "s"; box.appendChild(b); } }
+function makeSwimFish(){ const box = $("swimfish"); if (!box) return; box.innerHTML = ""; ["🐟","🐠","🦐"].forEach(e => { const f = document.createElement("span"); f.className = "swim-fish"; f.textContent = e; f.style.top = (18 + Math.random() * 55) + "%"; f.style.animationDuration = (24 + Math.random() * 16) + "s"; f.style.animationDelay = (-Math.random() * 20) + "s"; box.appendChild(f); }); }
+function setupCursor(){ if (!matchMedia("(min-width:1024px) and (hover:hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const f = document.createElement("span"); f.className = "cursor-fish"; f.textContent = "🐟"; document.body.appendChild(f); let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy, lastMove = 0, running = false; document.addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; lastMove = performance.now(); f.style.opacity = "0.8"; if (!running) { running = true; loop(); } }, {passive:true}); function loop(){ cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; f.style.transform = `translate(${cx - 9}px, ${cy - 9}px)`; if (performance.now() - lastMove < 2200) requestAnimationFrame(loop); else { running = false; f.style.opacity = "0"; } } }
+function animateCount(el){ const target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0, 10), start = performance.now(), dur = 1100; function tick(t){ const p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3), v = target * eased; el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(tick); else el.textContent = dec ? target.toFixed(dec) : Math.round(target).toLocaleString("en-US"); } requestAnimationFrame(tick); }
 document.querySelectorAll("[data-count]").forEach(animateCount);
 
 async function loadWeather(){
@@ -1033,74 +1134,51 @@ async function loadWeather(){
     const temp = Math.round(d.current.temperature_2m);
     const el = $("weather");
     if (el) { el.textContent = `🌡️ ${temp}°C ${t("في الغردقة|in Hurghada")}`; el.hidden = false; }
+    const ws = $("wSuggest");
+    if (ws) {
+      if (temp >= 30) ws.textContent = "🥗 " + t("حر النهاردة — جرب سلطة سي فود|Hot today — try seafood salad");
+      else if (temp <= 20) ws.textContent = "🍲 " + t("برد — جرب شوربة ساخنة|Cold — try hot soup");
+      else ws.textContent = "🐟 " + t("الجو مثالي — جرب صيد اليوم|Perfect weather — try catch of the day");
+      ws.hidden = false;
+    }
   } catch(e) {}
 }
 
-function confetti(){
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const colors = ["#ffc46b","#ff6a4d","#1e7d3a","#25d366","#3b82f6","#d9781f"];
-  for (let i = 0; i < 45; i++) {
-    const c = document.createElement("div");
-    c.className = "confetti";
-    c.style.left = Math.random() * 100 + "%";
-    c.style.background = colors[i % colors.length];
-    c.style.animationDelay = (Math.random() * 0.35) + "s";
-    c.style.animationDuration = (1.5 + Math.random() * 1.4) + "s";
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 3500);
-  }
-}
+function confetti(){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const colors = ["#ffc46b","#ff6a4d","#1e7d3a","#25d366","#3b82f6","#d9781f"]; for (let i = 0; i < 45; i++) { const c = document.createElement("div"); c.className = "confetti"; c.style.left = Math.random() * 100 + "%"; c.style.background = colors[i % colors.length]; c.style.animationDelay = (Math.random() * 0.35) + "s"; c.style.animationDuration = (1.5 + Math.random() * 1.4) + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 3500); } }
 
 function showSuccess(){
   const s = $("success");
   $("successTitle").textContent = t("شكراً!|Thank you!");
-  $("successText").textContent = t("طلبك اتبعت على واتساب|Your order was sent to WhatsApp");
+  $("successText").textContent = t("طلبك اتبعث على واتساب|Your order was sent to WhatsApp");
   s.hidden = false;
   confetti();
-  setTimeout(() => s.hidden = true, 3000);
+  clearTimeout(successTimer);
+  successTimer = setTimeout(() => { s.hidden = true; }, 8000);
 }
+$("successClose").onclick = () => { clearTimeout(successTimer); $("success").hidden = true; };
+$("gReviewBtn").href = "https://www.google.com/maps/search/?api=1&query=Abo+Jalambo+Hurghada";
 
-addEventListener("scroll", () => {
-  const h = document.documentElement;
-  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100;
-  $("progress").style.width = p + "%";
-}, {passive:true});
+addEventListener("scroll", () => { const h = document.documentElement; $("progress").style.width = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100 + "%"; }, {passive:true});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("panel").hidden = true; $("item").hidden = true; $("langMenu").hidden = true; $("curMenu").hidden = true; $("bookModal").hidden = true; } });
 
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { $("panel").hidden = true; $("item").hidden = true; $("langMenu").hidden = true; }
-});
-
-function route(){
-  const m = location.hash === "#menu";
-  document.body.classList.toggle("m", m);
-  $("wave")?.remove();
-  scrollTo({top:0, behavior:"instant"});
-  if (!m) return;
-  const w = document.createElement("div");
-  w.id = "wave";
-  w.textContent = "🦀 " + t("أبو جلمبو|Abo Jalambo");
-  document.body.append(w);
-  setTimeout(() => w.remove(), 1200);
-}
-
-function hideLoader(){
-  const l = $("loader");
-  if (!l || l.classList.contains("hide")) return;
-  l.classList.add("hide");
-  setTimeout(() => l.remove(), 500);
-}
+function route(){ const m = location.hash === "#menu"; document.body.classList.toggle("m", m); $("wave")?.remove(); scrollTo({top:0, behavior:"instant"}); if (!m) return; const w = document.createElement("div"); w.id = "wave"; w.textContent = "🦀 " + t("أبو جلمبو|Abo Jalambo"); document.body.append(w); setTimeout(() => w.remove(), 1200); }
+function hideLoader(){ const l = $("loader"); if (!l || l.classList.contains("hide")) return; l.classList.add("hide"); setTimeout(() => l.remove(), 500); }
 
 addEventListener("load", () => setTimeout(hideLoader, 350));
 setTimeout(hideLoader, 1200);
 
+/* ===== INIT ===== */
+loadLoyalty();
 loadCart();
 applyLang();
 makeBubbles();
 makeSwimFish();
 setupCursor();
 loadWeather();
+document.querySelectorAll("#curMenu button").forEach(x => x.classList.toggle("on", x.dataset.cur === CUR));
 render(true);
 route();
+setTimeout(cycleProof, 3000);
 setInterval(renderOpen, 60000);
 addEventListener("hashchange", route);
 </script>
