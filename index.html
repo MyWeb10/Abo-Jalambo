@@ -160,8 +160,35 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 .line{display:flex;justify-content:space-between;align-items:center;max-width:500px;margin:auto;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
 .line button{padding:2px 10px;margin:0 2px;font-size:.85rem;min-height:30px}
 #panel input,#panel select,#panel textarea{width:100%;max-width:500px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e6d3bd;background:#fff;color:var(--ink);margin-top:7px}
-#item{position:fixed;inset:auto 0 0;z-index:85;max-width:540px;max-height:90vh;overflow:auto;margin:auto;border-radius:24px 24px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -10px 60px rgba(0,0,0,.4);background:#fff;color:var(--ink)}
-#item img{width:100%;max-height:40vh;object-fit:cover;border-radius:14px}
+
+/* ===== ITEM POPUP WITH OPTIONS (LIKE SCREENSHOTS) ===== */
+#item{position:fixed;inset:auto 0 0;z-index:85;max-width:460px;max-height:90vh;overflow:auto;margin:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:start;box-shadow:0 -10px 60px rgba(0,0,0,.45);background:#fffdf9;color:var(--ink);border:1px solid #f0d7b8}
+@media(min-width:600px){#item{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px}}
+.item-head{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);position:relative}
+.item-head img{width:74px;height:74px;border-radius:14px;object-fit:cover;flex-shrink:0;background:#f3ece2}
+.item-head .cat-pill{display:inline-block;font-size:.68rem;font-weight:700;color:#b85f12;background:#ffeed9;padding:2px 9px;border-radius:50px}
+.item-head h2{font:700 1.25rem 'IBM Plex Sans Arabic',sans-serif;color:var(--ink);margin:3px 0 0;line-height:1.25}
+.item-head small{display:block;font-size:.78rem;color:#8a5522}
+#itemClose{position:absolute;top:0;inset-inline-end:0;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:#fff;border:1px solid #e6d3bd;color:var(--ink);font-size:1rem}
+.opt-head{font-size:.85rem;font-weight:700;color:#8a5522;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.opts-list{display:grid;gap:8px}
+.opt-card{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:14px;border:1.5px solid #e8d6bf;background:#fff;cursor:pointer;transition:border-color .18s,background .18s;margin:0!important}
+.opt-card.on{border-color:var(--orange);background:#fff6ea;box-shadow:0 3px 12px rgba(217,120,31,.12)}
+.opt-card input{display:none}
+.opt-left{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid #c9b299;display:grid;place-items:center}
+.opt-card.on .opt-radio{border-color:var(--orange)}
+.opt-card.on .opt-radio::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.opt-price{background:#fff;border:1px solid #f0d7b8;color:#c96a17;font-weight:700;font-size:.84rem;padding:4px 11px;border-radius:50px;white-space:nowrap}
+.opt-card.on .opt-price{background:var(--orange);color:#fff;border-color:var(--orange)}
+.qty-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed #e6d3bd}
+.qty-row span{font-weight:700;font-size:.9rem}
+.qty-ctrl{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6d3bd;border-radius:12px;padding:4px 8px}
+.qty-ctrl button{width:32px;height:32px;min-height:32px;padding:0;border-radius:10px;background:#f7efe4;color:var(--ink);border:0;font-size:1.1rem}
+.qty-ctrl button:hover{background:#ffe3c2;box-shadow:none}
+.qty-ctrl b{min-width:24px;text-align:center;font-size:1rem}
+.put-btn{width:100%;margin-top:14px;background:linear-gradient(135deg,#e58a2b,#b85f12);border:0;padding:13px 18px;font-size:.98rem;box-shadow:0 6px 18px rgba(217,120,31,.35)}
+.put-btn span{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:50px;font-size:.86rem}
 
 .fab{position:fixed;inset-inline-start:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;display:grid;gap:8px}
 .fab a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .18s}
@@ -348,6 +375,7 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
 </div>
 
 <script>
+// الصيغة: عربي|إنجليزي|السعر|كود الصورة (وأوبشنز اختيارية بعد | بصيغة: عربي~إنجليزي~سعر;...)
 const M = [
 ["🍲 الشوربة|Soups",`شوربة سبيشيال|Special soup|250|24e704f0-5ed4-4205-9b06-5763a635b136
 شوربة كريمي|Creamy soup|170|c9a22a98-155c-49b5-9cc9-d9d1ad4a820a
@@ -372,11 +400,11 @@ const M = [
 طاجن سرمباك|Surmbak casserole|350|34ecaa6a-736c-405f-b7ae-37d29c1daf58
 طاجن جمبري|Shrimp casserole|350|8ff14171-170a-41a6-b8d1-53e103e68748
 طاجن ميكس|Mix casserole|400|3a31ed85-b515-4026-87ab-713be99fa018`],
-["🥪 السندوتشات|Sandwiches",`سندوتش فيليه|Fillet sandwich|0|904ff6dd-8cac-429a-a728-43084ba20264
-سندوتش سبيط بالبيض|Squid egg sandwich|0|36bb8534-3fb0-42be-95d7-b1f8b3ecba16
-سندوتش ميكس|Mix sandwich|0|65a09d0d-0eeb-4459-aebe-756154e6a69b
-سندوتش كاليماري|Calamari sandwich|0|0362177d-c9db-4db1-be08-834f9ac3bf64
-سندوتش جمبري|Shrimp sandwich|0|52f80aa8-7b4f-46fe-a2ba-531bf8b11c44`],
+["🥪 السندوتشات|Sandwiches",`سندوتش فيليه|Fillet sandwich|120|904ff6dd-8cac-429a-a728-43084ba20264|عيش بلدي~Baladi bread~120;عيش فرنساوي~French bread~120
+سندوتش سبيط بالبيض|Squid egg sandwich|200|36bb8534-3fb0-42be-95d7-b1f8b3ecba16|عيش بلدي~Baladi bread~200;عيش فرنساوي~French bread~200
+سندوتش ميكس|Mix sandwich|130|65a09d0d-0eeb-4459-aebe-756154e6a69b|عيش بلدي~Baladi bread~130;عيش فرنساوي~French bread~130
+سندوتش كاليماري|Calamari sandwich|150|0362177d-c9db-4db1-be08-834f9ac3bf64|عيش بلدي~Baladi bread~150;عيش فرنساوي~French bread~150
+سندوتش جمبري|Shrimp sandwich|150|52f80aa8-7b4f-46fe-a2ba-531bf8b11c44|عيش بلدي~Baladi bread~150;عيش فرنساوي~French bread~150`],
 ["🍝 الأرز والمكرونة|Rice & pasta",`أرز سادة|Plain rice|30|d189187f-975a-4d28-a76b-a4f08d90ffb3
 أرز ميكس|Mixed rice|70|68a35786-137f-4d68-b6fc-8fa3c76e450c
 أرز جمبري|Shrimp rice|220|edebb694-1eb6-4686-9af0-d027ac990983
@@ -406,12 +434,21 @@ const M = [
 
 const $ = id => document.getElementById(id);
 const all = [], cart = {};
-M.forEach(c => c[2] = c[1].split("\n").map(r => {
-  const [ar, en, p, img] = r.split("|");
-  return all.push({ar, en, p: +p, img}) - 1;
+M.forEach((c, catIdx) => c[2] = c[1].split("\n").map(r => {
+  const match = r.match(/^([^|]+)\|([^|]+)\|([^|]+)\|([^|]+)(?:\|(.+))?$/);
+  const ar = match[1], en = match[2], p = +match[3], img = match[4], optsRaw = match[5];
+  let opts = null;
+  if (optsRaw) {
+    opts = optsRaw.split(";").map(o => {
+      const [oar, oen, op] = o.split("~");
+      return { ar: oar, en: oen, p: +op };
+    });
+  }
+  const baseP = opts ? opts[0].p : p;
+  return all.push({ ar, en, p: baseP, img, opts, catIdx }) - 1;
 }));
 
-const POPULAR = new Set([1, 7, 6, 9, 17]);
+const POPULAR = new Set([1, 7, 6, 9, 17, 23, 27]);
 
 const detectLang = () => {
   try { const s = localStorage.getItem("aj_lang"); if (s && ["en","ar","ru","de"].includes(s)) return s; } catch (e) {}
@@ -493,7 +530,12 @@ Thank you!|Спасибо!|Danke!
 Your order was sent to WhatsApp|Ваш заказ отправлен в WhatsApp|Ihre Bestellung wurde an WhatsApp gesendet
 Share|Поделиться|Teilen
 Most ordered|Часто заказывают|Beliebt
-All|Все|Alle`.split("\n").forEach(r => {
+All|Все|Alle
+Select Size / Option|Выберите размер / вариант|Größe / Option wählen
+Quantity|Количество|Menge
+Add to Cart|В корзину|In den Warenkorb
+Baladi bread|Балади (местный хлеб)|Baladi-Brot
+French bread|Французский хлеб|Französisches Brot`.split("\n").forEach(r => {
   const [en, ru, de] = r.split("|");
   U[en] = {ru, de};
 });
@@ -505,7 +547,35 @@ const N = {
 
 const t = s => { const [ar, en] = s.split("|"); return L === "ar" ? ar : (U[en] && U[en][L]) || en; };
 const name = i => L === "ar" ? all[i].ar : (N[L] && N[L][i]) || all[i].en;
+const optName = o => L === "ar" ? o.ar : (U[o.en] && U[o.en][L]) || o.en;
 const price = p => p ? p + (L === "ar" ? " ج" : " EGP") : t("اسأل عن السعر|Ask for price");
+
+function getCartItem(key) {
+  if (String(key).includes("__")) {
+    const [i, oi] = String(key).split("__").map(Number);
+    const item = all[i], o = item.opts[oi];
+    const itemLabel = L === "ar" ? item.ar : (N[L] && N[L][i]) || item.en;
+    return {
+      i, oi,
+      displayName: `${itemLabel} (${optName(o)})`,
+      arLabel: `${item.ar} - ${o.ar}`,
+      enLabel: `${item.en} - ${o.en}`,
+      p: o.p
+    };
+  }
+  const i = Number(key), item = all[i];
+  return {
+    i, oi: -1,
+    displayName: name(i),
+    arLabel: item.ar,
+    enLabel: item.en,
+    p: item.p
+  };
+}
+
+function defaultKey(i) {
+  return all[i].opts ? `${i}__0` : String(i);
+}
 
 const card = i => `<div class="card">${POPULAR.has(i) ? `<span class="pop-badge">🔥 ${t("الأكثر طلباً|Most ordered")}</span>` : ""}<img data-see="${i}" loading="lazy" alt="${name(i)}" src="https://yallamenu.shop/uploads/restorants/${all[i].img}_large.jpg" onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=\\'width:100%;aspect-ratio:4/3;display:grid;place-items:center;font-size:2.6rem;background:#f3ece2\\'>🦞</div>')"><h4>${name(i)}</h4><b>${price(all[i].p)}</b><button data-add="${i}">+ ${t("أضف|Add")}</button></div>`;
 
@@ -563,12 +633,8 @@ function paintStars(n){
   });
 }
 
-function saveMyReview(r){
-  try { localStorage.setItem("aj_my_review", JSON.stringify(r)); } catch(e) {}
-}
-function loadMyReview(){
-  try { return JSON.parse(localStorage.getItem("aj_my_review") || "null"); } catch(e) { return null; }
-}
+function saveMyReview(r){ try { localStorage.setItem("aj_my_review", JSON.stringify(r)); } catch(e) {} }
+function loadMyReview(){ try { return JSON.parse(localStorage.getItem("aj_my_review") || "null"); } catch(e) { return null; } }
 function renderMyReview(){
   const box = $("myReviewBox"); if (!box) return;
   const r = loadMyReview();
@@ -664,12 +730,12 @@ function makePicks(){
   const pool = shuffle(TASTES[taste][2]);
   const maxMains = Math.min(pool.length, Math.min(18, Math.max(3, people + 2)));
   const mainPool = pool.slice(0, maxMains);
-  mainPool.forEach(i => { picks[i] = (picks[i] || 0) + 1; });
+  mainPool.forEach(i => { const k = defaultKey(i); picks[k] = (picks[k] || 0) + 1; });
 
   let extra = people - mainPool.length;
   if (extra > 0) {
     const cyc = shuffle(mainPool);
-    for (let k = 0; k < extra; k++) picks[cyc[k % cyc.length]]++;
+    for (let k = 0; k < extra; k++) { const key = defaultKey(cyc[k % cyc.length]); picks[key]++; }
   }
 
   const half = Math.max(1, Math.ceil(people / 2));
@@ -700,10 +766,10 @@ function feast(regen = true){
 }
 
 function renderPlan(){
-  const sum = Object.entries(picks).reduce((a, [i, q]) => a + q * all[i].p, 0);
-  const hasAsk = Object.entries(picks).some(([i, q]) => !all[i].p);
+  const sum = Object.entries(picks).reduce((a, [key, q]) => a + q * getCartItem(key).p, 0);
+  const hasAsk = Object.entries(picks).some(([key, q]) => !getCartItem(key).p);
   $("plan").hidden = false;
-  $("plan").innerHTML = Object.entries(picks).map(([i, q]) => `<p>${q} × ${name(i)}</p>`).join("")
+  $("plan").innerHTML = Object.entries(picks).map(([key, q]) => `<p>${q} × ${getCartItem(key).displayName}</p>`).join("")
     + `<h2>${sum ? sum + (L === "ar" ? " ج" : " EGP") : ""}${hasAsk ? (sum ? " + ?" : "?") : ""}</h2>`
     + `<small>${t("اقتراح، والكمية على حسب جوعكم|A suggestion, adjust to your appetite")}</small>`
     + `<div class="acts"><button id="takeAll">${t("ضيف الكل للسلة|Add it all to cart")}</button><button class="ghost" id="reshuffle">🎲 ${t("اقتراح تاني|Another suggestion")}</button></div>`;
@@ -711,9 +777,10 @@ function renderPlan(){
 
 function draw(){
   let n = 0, sum = 0, ask = false;
-  $("lines").innerHTML = Object.entries(cart).map(([i, q]) => {
-    n += q; sum += q * all[i].p; ask = ask || !all[i].p;
-    return `<div class="line"><span>${name(i)} × ${q}</span><span><button data-add="${i}">+</button><button data-sub="${i}">−</button></span></div>`;
+  $("lines").innerHTML = Object.entries(cart).map(([key, q]) => {
+    const ci = getCartItem(key);
+    n += q; sum += q * ci.p; ask = ask || !ci.p;
+    return `<div class="line"><span>${ci.displayName} × ${q}</span><span><button data-add="${key}">+</button><button data-sub="${key}">−</button></span></div>`;
   }).join("");
   const total = sum + (L === "ar" ? " ج" : " EGP") + (ask ? t(" + أصناف بالسؤال| + items to confirm") : "");
   $("cartbar").hidden = !n;
@@ -723,30 +790,110 @@ function draw(){
   return total;
 }
 
+/* ===== فتح بوب أب الصنف مع اختيار الحجم/العيش والكمية ===== */
+let modalState = { i: null, opt: 0, qty: 1 };
+
+function openItemModal(i){
+  const item = all[i];
+  modalState = { i, opt: 0, qty: 1 };
+  const catLabel = t(M[item.catIdx][0]);
+  const optsHtml = item.opts ? `
+    <div class="opt-head">⚙️ ${t("اختر النوع / الحجم|Select Size / Option")}</div>
+    <div class="opts-list" id="optsList">
+      ${item.opts.map((o, oi) => `
+        <label class="opt-card${oi === 0 ? " on" : ""}" data-opt-card="${oi}">
+          <span class="opt-left"><span class="opt-radio"></span>${optName(o)}</span>
+          <span class="opt-price">${price(o.p)}</span>
+        </label>
+      `).join("")}
+    </div>
+  ` : `<div class="opt-head" style="margin-bottom:4px">💰 ${price(item.p)}</div>`;
+
+  $("item").innerHTML = `
+    <div class="item-head">
+      <img src="https://yallamenu.shop/uploads/restorants/${item.img}_large.jpg" alt="${name(i)}" onerror="this.style.display='none'">
+      <div>
+        <span class="cat-pill">${catLabel}</span>
+        <h2>${name(i)}</h2>
+        <small>${L === "ar" ? item.en : item.ar}</small>
+      </div>
+      <button id="itemClose" type="button">✕</button>
+    </div>
+    ${optsHtml}
+    <div class="qty-row">
+      <span>${t("الكمية|Quantity")}:</span>
+      <div class="qty-ctrl">
+        <button type="button" id="less">−</button>
+        <b id="qty">1</b>
+        <button type="button" id="more">+</button>
+      </div>
+    </div>
+    <button type="button" id="put" class="put-btn">🛍️ ${t("أضف للسلة|Add to Cart")} <span id="putTotal"></span></button>
+  `;
+  $("item").hidden = false;
+  updateModalTotal();
+
+  $("itemClose").onclick = () => $("item").hidden = true;
+  $("less").onclick = () => { modalState.qty = Math.max(1, modalState.qty - 1); $("qty").textContent = modalState.qty; updateModalTotal(); };
+  $("more").onclick = () => { modalState.qty = Math.min(50, modalState.qty + 1); $("qty").textContent = modalState.qty; updateModalTotal(); };
+
+  if (item.opts) {
+    document.querySelectorAll("[data-opt-card]").forEach(el => {
+      el.onclick = () => {
+        modalState.opt = +el.dataset.optCard;
+        document.querySelectorAll("[data-opt-card]").forEach(x => x.classList.toggle("on", +x.dataset.optCard === modalState.opt));
+        updateModalTotal();
+      };
+    });
+  }
+
+  $("put").onclick = () => {
+    const key = item.opts ? `${i}__${modalState.opt}` : String(i);
+    cart[key] = (cart[key] || 0) + modalState.qty;
+    saveCart(); draw();
+    $("item").hidden = true;
+  };
+}
+
+function updateModalTotal(){
+  const item = all[modalState.i]; if (!item) return;
+  const unitP = item.opts ? item.opts[modalState.opt].p : item.p;
+  $("putTotal").textContent = unitP ? price(unitP * modalState.qty) : t("اسأل عن السعر|Ask for price");
+}
+
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
 
   if (b.dataset.n) { people = Math.min(20, Math.max(1, people + +b.dataset.n)); feast(true); }
   if (b.dataset.taste !== undefined) { taste = +b.dataset.taste; feast(true); }
   if (b.id === "takeAll") {
-    for (const i in picks) cart[i] = (cart[i] || 0) + picks[i];
+    for (const key in picks) cart[key] = (cart[key] || 0) + picks[key];
     saveCart(); draw(); $("panel").hidden = false;
   }
   if (b.id === "reshuffle") { feast(true); }
   if (b.dataset.add !== undefined) {
-    const img = b.closest(".card")?.querySelector("img");
-    if (img && img.style.display !== "none" && matchMedia("(hover: hover)").matches) {
-      const r = img.getBoundingClientRect(), f = img.cloneNode();
-      f.className = "fly"; f.removeAttribute("data-see");
-      f.style.left = r.left + r.width/2 - 28 + "px"; f.style.top = r.top + "px";
-      document.body.append(f);
-      f.animate([{}, {transform:`translate(${innerWidth/2 - r.left - r.width/2}px, ${innerHeight - r.top - 40}px) scale(.2) rotate(360deg)`}], {duration:600, easing:"ease-in"}).onfinish = () => f.remove();
+    const key = b.dataset.add;
+    const itemIdx = Number(String(key).split("__")[0]);
+    if (b.closest(".card") && all[itemIdx]?.opts) {
+      openItemModal(itemIdx);
+      return;
     }
-    cart[b.dataset.add] = (cart[b.dataset.add] || 0) + 1;
+    if (b.closest(".card")) {
+      const img = b.closest(".card")?.querySelector("img");
+      if (img && img.style.display !== "none" && matchMedia("(hover: hover)").matches) {
+        const r = img.getBoundingClientRect(), f = img.cloneNode();
+        f.className = "fly"; f.removeAttribute("data-see");
+        f.style.left = r.left + r.width/2 - 28 + "px"; f.style.top = r.top + "px";
+        document.body.append(f);
+        f.animate([{}, {transform:`translate(${innerWidth/2 - r.left - r.width/2}px, ${innerHeight - r.top - 40}px) scale(.2) rotate(360deg)`}], {duration:600, easing:"ease-in"}).onfinish = () => f.remove();
+      }
+    }
+    cart[key] = (cart[key] || 0) + 1;
     saveCart(); draw();
   }
   if (b.dataset.sub !== undefined) {
-    if (--cart[b.dataset.sub] < 1) delete cart[b.dataset.sub];
+    const key = b.dataset.sub;
+    if (--cart[key] < 1) delete cart[key];
     saveCart(); draw();
   }
   if (b.dataset.go !== undefined) {
@@ -782,7 +929,10 @@ $("send").onclick = () => {
   const type = $("type").value;
   const typeMap = {"Dine-in":{ar:"في الصالة",en:"Dine-in"},"Takeaway":{ar:"استلام",en:"Takeaway"},"Delivery":{ar:"توصيل",en:"Delivery"}};
   const typeLabel = L === "ar" ? typeMap[type].ar : typeMap[type].en;
-  const items = Object.entries(cart).map(([i, q]) => `- ${all[i].en} (${all[i].ar}) × ${q}`).join("\n");
+  const items = Object.entries(cart).map(([key, q]) => {
+    const ci = getCartItem(key);
+    return `- ${ci.enLabel} (${ci.arLabel}) × ${q}`;
+  }).join("\n");
   const total = draw();
   const msg = L === "ar"
     ? `طلب جديد: ${typeLabel}\nالاسم: ${$("who").value}\nالموبايل: ${$("tel").value}\n${$("note").value}\n${items}\nالإجمالي: ${total}\n${$("extra").value}`
@@ -798,13 +948,7 @@ $("send").onclick = () => {
 document.addEventListener("click", e => {
   const i = e.target.dataset.see;
   if (i === undefined) return;
-  let q = 1;
-  $("item").innerHTML = `<img src="${e.target.src}" alt=""><h2>${name(i)}</h2><p><b>${price(all[i].p)}</b></p><div class="acts"><button class="ghost" id="less">−</button><b id="qty" style="font-size:1.25rem;align-self:center">1</b><button class="ghost" id="more">+</button><button id="put">${t("أضف|Add")}</button><button class="ghost" id="close">✕</button></div>`;
-  $("item").hidden = false;
-  $("less").onclick = () => $("qty").textContent = q = Math.max(1, q - 1);
-  $("more").onclick = () => $("qty").textContent = ++q;
-  $("close").onclick = () => $("item").hidden = true;
-  $("put").onclick = () => { cart[i] = (cart[i] || 0) + q; saveCart(); draw(); $("item").hidden = true; };
+  openItemModal(+i);
 });
 
 document.querySelectorAll(".map").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=6R8Q%2BQ6%20Hurghada");
