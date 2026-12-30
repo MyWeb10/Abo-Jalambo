@@ -116,6 +116,23 @@ h2{font-size:clamp(1.9rem,7vw,2.6rem);color:#c96a17;margin-bottom:14px}
 .info small{display:block;color:#c96a17;font-weight:600;margin-top:6px;font-size:.8rem}
 iframe{width:100%;height:240px;border:0;border-radius:16px;margin:12px 0;box-shadow:0 4px 14px rgba(106,58,10,.08)}
 
+/* ===== REVIEW BOX ===== */
+.review-box{max-width:560px;margin:0 auto 22px;background:#fffdf9;border:2px solid #f0d7b8;border-radius:20px;padding:18px 16px;box-shadow:0 6px 20px rgba(106,58,10,.08)}
+.review-box h3{font:1.5rem Rakkas,serif;color:#c96a17;margin-bottom:4px}
+.review-box p.sub{font-size:.85rem;color:#8a5522;margin-bottom:10px}
+.stars-input{display:flex;justify-content:center;gap:6px;margin:8px 0 12px;direction:ltr}
+.stars-input button{border:0;background:transparent;font-size:2.3rem;line-height:1;padding:4px 6px;min-height:auto;color:#ddd0bd;cursor:pointer;transition:transform .15s,color .15s;box-shadow:none!important}
+.stars-input button:hover{transform:scale(1.18)}
+.stars-input button.on{color:#f5a623}
+#revName,#revText{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e6d3bd;background:#fff;color:var(--ink);margin-top:8px}
+#revText{min-height:74px;resize:vertical}
+.rev-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#revMsg{font-size:.85rem;color:#1e7d3a;font-weight:700;margin-top:8px;min-height:1.2em}
+.my-review{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff3e2;border:1px dashed #d9781f;text-align:start}
+.my-review .mr-stars{color:#f5a623;font-size:1.15rem;letter-spacing:2px}
+.my-review .mr-text{font-size:.92rem;margin-top:4px}
+.my-review small{color:#8a5522;font-size:.75rem}
+
 #feast{margin-top:18px}
 #ppl{font-size:1.25rem;min-width:96px;align-self:center;font-weight:700}
 #tastes button{font-size:.88rem;padding:8px 14px}
@@ -237,9 +254,29 @@ h3.cat small{font:600 .78rem 'IBM Plex Sans Arabic',sans-serif;color:#8a5522}
     <div class="grid" id="top"></div>
   </section>
 
-  <section>
+  <section id="reviews">
     <h2 data-t="قالوا عنّا|Guests say"></h2>
-    <p style="margin-bottom:12px"><a class="btn ghost map" target="_blank" rel="noopener" data-t="اكتب تقييمك على جوجل|Review us on Google"></a></p>
+
+    <div class="review-box">
+      <h3 data-t="قيّم تجربتك|Rate your experience"></h3>
+      <p class="sub" data-t="اضغط على النجوم وشاركنا رأيك|Tap the stars and share your feedback"></p>
+      <div class="stars-input" id="starInput" role="radiogroup" aria-label="Rating">
+        <button type="button" data-star="1" aria-label="1 star">★</button>
+        <button type="button" data-star="2" aria-label="2 stars">★</button>
+        <button type="button" data-star="3" aria-label="3 stars">★</button>
+        <button type="button" data-star="4" aria-label="4 stars">★</button>
+        <button type="button" data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <input id="revName" placeholder="اسمك (اختياري) / Your name (optional)">
+      <textarea id="revText" placeholder="اكتب رأيك (اختياري) / Write your review (optional)"></textarea>
+      <div class="rev-actions">
+        <button type="button" id="sendReview" data-t="أرسل التقييم|Send review"></button>
+        <a class="btn ghost map" target="_blank" rel="noopener" data-t="قيّمنا على جوجل|Rate us on Google"></a>
+      </div>
+      <div id="revMsg"></div>
+      <div id="myReviewBox"></div>
+    </div>
+
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <div class="info" dir="ltr">“Everything was delicious. The owner was super friendly!”<small>Gabriela Xavier Ortiz · Google Maps</small></div>
       <div class="info" dir="ltr">“The food is greattt with very reasonable prices.”<small>Miri Lvn · Google Maps</small></div>
@@ -401,6 +438,15 @@ Directions|Маршрут|Route
 ★ 4.9 on Google, 1,171 reviews|★ 4.9 в Google, 1171 отзыв|★ 4,9 bei Google, 1.171 Bewertungen
 House favourites|Фирменные блюда|Unsere Favoriten
 Guests say|Отзывы гостей|Gäste sagen
+Rate your experience|Оцените ваш опыт|Bewerten Sie Ihr Erlebnis
+Tap the stars and share your feedback|Нажмите на звёзды и оставьте отзыв|Tippen Sie auf die Sterne und teilen Sie Ihre Meinung
+Your name (optional)|Ваше имя (необязательно)|Ihr Name (optional)
+Write your review (optional)|Напишите отзыв (необязательно)|Bewertung schreiben (optional)
+Send review|Отправить отзыв|Bewertung senden
+Rate us on Google|Оценить в Google|Bei Google bewerten
+Please choose stars first|Сначала выберите звёзды|Bitte zuerst Sterne wählen
+Thanks for your rating!|Спасибо за оценку!|Danke für Ihre Bewertung!
+Your rating|Ваша оценка|Ihre Bewertung
 Review us on Google|Оставить отзыв в Google|Bei Google bewerten
 Find us|Как нас найти|So finden Sie uns
 Sheraton, Hurghada. Open until 1 AM|Шератон, Хургада. Открыто до 1:00|Sheraton, Hurghada. Bis 1 Uhr geöffnet
@@ -472,6 +518,9 @@ function applyLang(){
   if ($("langCur")) $("langCur").textContent = L.toUpperCase();
   document.querySelectorAll("#langMenu button").forEach(b => b.classList.toggle("on", b.dataset.lang === L));
   if ($("loaderName")) $("loaderName").textContent = L === "ar" ? "أبو جلمبو" : "Abo Jalambo";
+  if ($("revName")) $("revName").placeholder = t("اسمك (اختياري)|Your name (optional)");
+  if ($("revText")) $("revText").placeholder = t("اكتب رأيك (اختياري)|Write your review (optional)");
+  renderMyReview();
 }
 
 function getCairoTime(){
@@ -506,6 +555,65 @@ function renderOpen(){
   }
 }
 
+/* ===== التقييم ===== */
+let myStars = 0;
+function paintStars(n){
+  document.querySelectorAll("#starInput button").forEach(b => {
+    b.classList.toggle("on", +b.dataset.star <= n);
+  });
+}
+
+function saveMyReview(r){
+  try { localStorage.setItem("aj_my_review", JSON.stringify(r)); } catch(e) {}
+}
+function loadMyReview(){
+  try { return JSON.parse(localStorage.getItem("aj_my_review") || "null"); } catch(e) { return null; }
+}
+function renderMyReview(){
+  const box = $("myReviewBox"); if (!box) return;
+  const r = loadMyReview();
+  if (!r) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="my-review">
+    <div class="mr-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+    <div class="mr-text"><b>${r.name || t("زبون|Guest")}:</b> ${r.text ? r.text : ""}</div>
+    <small>${t("تقييمك|Your rating")} · ${r.stars}/5</small>
+  </div>`;
+}
+
+document.querySelectorAll("#starInput button").forEach(b => {
+  b.addEventListener("click", () => {
+    myStars = +b.dataset.star;
+    paintStars(myStars);
+    $("revMsg").textContent = "";
+  });
+  b.addEventListener("mouseenter", () => paintStars(+b.dataset.star));
+  b.addEventListener("mouseleave", () => paintStars(myStars));
+});
+
+$("sendReview").onclick = () => {
+  if (!myStars) { $("revMsg").style.color = "#a12626"; $("revMsg").textContent = t("اختار النجوم الأول|Please choose stars first"); return; }
+  const rev = {
+    stars: myStars,
+    name: $("revName").value.trim(),
+    text: $("revText").value.trim(),
+    date: new Date().toISOString().slice(0,10)
+  };
+  saveMyReview(rev);
+  renderMyReview();
+  $("revMsg").style.color = "#1e7d3a";
+  $("revMsg").textContent = t("شكراً لتقييمك!|Thanks for your rating!");
+  confetti();
+  const msg = L === "ar"
+    ? `تقييم جديد من الموقع\nالنجوم: ${"⭐".repeat(rev.stars)} (${rev.stars}/5)\nالاسم: ${rev.name || "زبون"}\nالرأي: ${rev.text || "-"}`
+    : `New website review\nStars: ${rev.stars}/5\nName: ${rev.name || "Guest"}\nReview: ${rev.text || "-"}`;
+  window.open("https://wa.me/201224354573?text=" + encodeURIComponent(msg), "_blank");
+  $("revText").value = "";
+  $("revName").value = "";
+  myStars = 0;
+  paintStars(0);
+};
+
+/* ===== العزومة ===== */
 let stripBuilt = false;
 function render(rebuildStrip = false){
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
@@ -533,7 +641,6 @@ function render(rebuildStrip = false){
   }
 }
 
-/* ===== العزومة المتنوعة لحد 20 فرد ===== */
 let people = 4, taste = null, picks = {};
 const TASTES = [
   ["🦐","جمبري|Shrimp",[6,15,3,21,27,30,32,33,42]],
@@ -554,42 +661,30 @@ function shuffle(arr){
 function makePicks(){
   picks = {};
   if (taste === null) return;
-
   const pool = shuffle(TASTES[taste][2]);
-
-  // عدد الأطباق الرئيسية: من 3 لحد 18 (عشوائي حسب العدد)
   const maxMains = Math.min(pool.length, Math.min(18, Math.max(3, people + 2)));
   const mainPool = pool.slice(0, maxMains);
   mainPool.forEach(i => { picks[i] = (picks[i] || 0) + 1; });
 
-  // لو العدد أكبر من الأطباق، نوزع الزيادة على أطباق عشوائية
   let extra = people - mainPool.length;
   if (extra > 0) {
     const cyc = shuffle(mainPool);
-    for (let k = 0; k < extra; k++) {
-      const i = cyc[k % cyc.length];
-      picks[i]++;
-    }
+    for (let k = 0; k < extra; k++) picks[cyc[k % cyc.length]]++;
   }
 
   const half = Math.max(1, Math.ceil(people / 2));
-
-  // أرز / مكرونة: 1 لو العدد صغير، 2 لو العدد أكبر
   const riceChoices = shuffle([28,29,30,31,32,33,34,35]).slice(0, people >= 8 ? 2 : 1);
   riceChoices.forEach(i => { picks[i] = (picks[i] || 0) + half; });
 
-  // سلطات: 2 أو 3 حسب العدد
   const saladChoices = shuffle([36,37,38,39,40,41,42]).slice(0, people >= 6 ? 3 : 2);
   const saladQty = Math.max(1, Math.ceil(people / 3));
   saladChoices.forEach(i => { picks[i] = (picks[i] || 0) + saladQty; });
 
-  // مشروبات: مياه للكل + 1-2 مشروب عشوائي
   picks[48] = (picks[48] || 0) + people;
   const drinkChoices = shuffle([43,44,45,46,47,49]).slice(0, people >= 10 ? 2 : 1);
   const drinkQty = Math.max(1, Math.ceil(people / 2));
   drinkChoices.forEach(i => { picks[i] = (picks[i] || 0) + drinkQty; });
 
-  // شوربة لو العدد 6 أو أكتر
   if (people >= 6) {
     const soup = shuffle([0,1,2,3])[0];
     picks[soup] = (picks[soup] || 0) + half;
